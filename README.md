@@ -36,3 +36,19 @@ MIT (código de configuración © Pedro Marcos Santos Belentani).
 
 Uso permitido: copie, adapte y aplique en sus propios repositorios.  
 No se autoriza la reventa de estos archivos de configuración como obra propia.
+
+## Kit de plataforma (`platforma/`)
+
+Plantilla de plataforma completa (marca, inicio, quiénes somos, propuesta,
+licencia, curso con lecciones interactivas y navegación real) reutilizable en
+cualquier repositorio del ecosistema.
+
+```bash
+node platforma/new-platform.mjs <directorio-destino> --brand "Nombre" --course "Curso completo"
+```
+
+- Fuente de verdad: `data/ingles.json` (una lección = una página HTML).
+- Generador: `scripts/generate.mjs` (regenera 31 páginas).
+- Verificador de enlaces: `scripts/check-links.mjs` (0 rotos).
+- Aplicado ya a: `agent-orchestration-machine/platforma`,
+  `skills-registry/platforma` y `lingua-aberta/platforma-ingles`.

@@ -1,0 +1,202 @@
+/* BELENTANI OS — simulador de ordenador (diseño cuidado) */
+:root {
+  --brand: #00a676;
+  --brand-dark: #007a56;
+  --night: #0b1f3a;
+  --night-2: #13305c;
+  --warm: #ffb703;
+  --paper: #f7f9fc;
+  --line: #dbe3ee;
+  --text: #0f172a;
+  --muted: #5b6b82;
+  --danger: #d64545;
+  --radius: 14px;
+  --radius-sm: 9px;
+  --shadow: 0 18px 50px rgba(11, 31, 58, 0.18);
+  --font: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html, body { height: 100%; margin: 0; }
+body { font-family: var(--font); color: var(--text); background: var(--night); overflow: hidden; }
+button { font-family: inherit; }
+
+.desktop { position: relative; width: 100vw; height: 100vh; overflow: hidden; }
+.wallpaper {
+  position: absolute; inset: 0;
+  background:
+    radial-gradient(900px 500px at 80% 0%, rgba(0, 166, 118, 0.35), transparent 60%),
+    radial-gradient(700px 500px at 10% 100%, rgba(255, 183, 3, 0.18), transparent 60%),
+    linear-gradient(160deg, #0b1f3a, #13305c 60%, #0b1f3a);
+}
+.wallpaper::after {
+  content: "BELENTANI OS"; position: absolute; right: 4vw; top: 5vh;
+  color: rgba(255,255,255,0.08); font-weight: 900; font-size: clamp(28px, 6vw, 72px);
+  letter-spacing: -0.03em;
+}
+
+/* Iconos */
+.desktop-icons {
+  position: absolute; top: 3vh; left: 2vw; z-index: 2;
+  display: grid; gap: 14px; grid-auto-rows: min-content;
+}
+.desk-icon {
+  width: 92px; padding: 8px 4px; border: 0; background: transparent; cursor: pointer;
+  color: #fff; border-radius: var(--radius-sm); display: grid; justify-items: center; gap: 4px;
+  font-size: 11px; text-align: center; text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+}
+.desk-icon:hover, .desk-icon:focus-visible { background: rgba(255,255,255,0.14); outline: none; }
+.desk-icon .glyph { font-size: 30px; line-height: 1; }
+.desk-icon .label { line-height: 1.15; }
+
+/* Ventanas */
+.windows { position: absolute; inset: 0; z-index: 5; pointer-events: none; }
+.win {
+  position: absolute; pointer-events: auto; min-width: 320px; min-height: 200px;
+  background: var(--paper); border: 1px solid rgba(255,255,255,0.25);
+  border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+  display: flex; flex-direction: column;
+}
+.win.active { box-shadow: 0 24px 70px rgba(0,0,0,0.45); }
+.win-bar {
+  display: flex; align-items: center; gap: 8px; padding: 8px 10px; cursor: move;
+  background: linear-gradient(180deg, var(--brand), var(--brand-dark)); color: #fff;
+  user-select: none;
+}
+.win:not(.active) .win-bar { background: linear-gradient(180deg, #7c8aa3, #55637a); }
+.win-title { font-weight: 700; font-size: 13px; flex: 1; }
+.win-btn {
+  width: 26px; height: 22px; border: 0; border-radius: 6px; cursor: pointer;
+  background: rgba(255,255,255,0.22); color: #fff; font-size: 12px; line-height: 1;
+}
+.win-btn:hover { background: rgba(255,255,255,0.4); }
+.win-btn.close { background: var(--danger); }
+.win-body { flex: 1; overflow: auto; background: var(--paper); }
+
+/* Barra de tareas */
+.taskbar {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 54px; z-index: 20;
+  display: flex; align-items: center; gap: 8px; padding: 0 10px;
+  background: rgba(11, 31, 58, 0.92); backdrop-filter: blur(12px);
+  border-top: 1px solid rgba(255,255,255,0.12);
+}
+.start-btn {
+  height: 40px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer;
+  background: linear-gradient(180deg, #00c98d, var(--brand-dark)); color: #fff;
+  font-weight: 800; display: flex; align-items: center; gap: 8px;
+}
+.start-logo { color: var(--warm); }
+.tasks { flex: 1; display: flex; gap: 6px; overflow-x: auto; }
+.task {
+  height: 38px; padding: 0 12px; border: 1px solid rgba(255,255,255,0.14);
+  background: rgba(255,255,255,0.08); color: #dbe7f5; border-radius: 9px;
+  cursor: pointer; white-space: nowrap; font-size: 12px;
+}
+.task.active { background: var(--brand); color: #fff; border-color: transparent; }
+.tray { color: #dbe7f5; font-size: 12px; padding: 0 6px; }
+.clock { font-variant-numeric: tabular-nums; }
+
+/* Menú inicio */
+.start-menu {
+  position: absolute; left: 10px; bottom: 62px; z-index: 30; width: 320px;
+  background: rgba(247, 249, 252, 0.98); border: 1px solid var(--line);
+  border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden;
+}
+.start-head { display: flex; align-items: center; gap: 10px; padding: 12px; background: var(--night); color: #fff; }
+.avatar { width: 38px; height: 38px; border-radius: 50%; background: rgba(255,255,255,0.15); display: grid; place-items: center; font-size: 18px; }
+.start-list { display: grid; gap: 2px; padding: 8px; max-height: 320px; overflow: auto; }
+.start-list button {
+  display: flex; align-items: center; gap: 10px; padding: 9px 10px; border: 0;
+  background: transparent; border-radius: 8px; cursor: pointer; text-align: left; font-size: 13px;
+}
+.start-list button:hover { background: #e8f7f1; }
+.start-foot { display: flex; justify-content: space-between; padding: 8px 12px; border-top: 1px solid var(--line); }
+.link { border: 0; background: none; color: var(--brand-dark); cursor: pointer; font-weight: 700; }
+
+/* Apagado / arranque */
+.screen-off { position: absolute; inset: 0; z-index: 50; background: rgba(0,0,0,0.92); display: grid; place-items: center; }
+.off-card { text-align: center; color: #fff; max-width: 420px; padding: 24px; }
+.off-card h2 { font-size: 22px; }
+.off-card p { color: #b9c7da; }
+.btn {
+  border: 0; border-radius: 999px; padding: 10px 20px; font-weight: 800; cursor: pointer;
+  background: var(--brand); color: #fff;
+}
+.boot {
+  position: absolute; inset: 0; z-index: 60; background: #000;
+  display: grid; place-content: center; justify-items: center; gap: 18px; color: #fff;
+  transition: opacity 0.5s ease;
+}
+.boot.hide { opacity: 0; pointer-events: none; }
+.boot-logo { font-size: 30px; font-weight: 900; letter-spacing: -0.02em; }
+.boot-logo span { color: var(--brand); }
+.boot-bar { width: 240px; height: 6px; background: #1b1b1b; border-radius: 99px; overflow: hidden; }
+.boot-bar i { display: block; height: 100%; width: 40%; background: var(--brand); border-radius: 99px; animation: load 1.1s ease-in-out infinite; }
+@keyframes load { 0% { transform: translateX(-100%); } 100% { transform: translateX(320%); } }
+.boot-msg { color: #8a97a8; font-size: 13px; }
+
+/* ── Office ── */
+.office { display: grid; grid-template-columns: 320px 1fr; height: 100%; }
+.office-side { background: #fff; border-right: 1px solid var(--line); overflow: auto; padding: 12px; }
+.office-side h3 { margin: 4px 0 10px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+.tpl-grid { display: grid; gap: 8px; }
+.tpl {
+  border: 1px solid var(--line); background: #fff; border-radius: 10px; cursor: pointer;
+  padding: 10px; text-align: left; display: grid; gap: 4px;
+}
+.tpl:hover { border-color: var(--brand); background: #f2fbf7; }
+.tpl strong { font-size: 13px; }
+.tpl small { color: var(--muted); }
+.field { display: grid; gap: 3px; margin-bottom: 8px; }
+.field label { font-size: 11px; color: var(--muted); font-weight: 700; }
+.field input, .field textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 8px; padding: 7px 8px;
+  font-family: inherit; font-size: 13px; background: #fff;
+}
+.field textarea { min-height: 90px; resize: vertical; }
+.office-main { background: #e9eef5; overflow: auto; padding: 18px; display: grid; justify-items: center; align-items: start; }
+.paper {
+  width: min(794px, 100%); min-height: 1123px; background: #fff; box-shadow: var(--shadow);
+  padding: 48px 52px; color: #1a2433;
+}
+.paper h1 { font-size: 30px; margin: 0 0 4px; letter-spacing: -0.02em; }
+.paper h2 { font-size: 15px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--brand-dark); border-bottom: 2px solid var(--line); padding-bottom: 4px; margin: 22px 0 10px; }
+.paper p, .paper li { font-size: 14px; line-height: 1.55; }
+.paper .muted { color: var(--muted); }
+.paper .row { display: flex; gap: 18px; align-items: flex-start; }
+.paper .photo { width: 96px; height: 96px; border-radius: 12px; object-fit: cover; background: #eef2f7; flex: none; }
+.paper .contact { font-size: 13px; color: var(--muted); }
+.paper ul { margin: 6px 0; padding-left: 18px; }
+.paper .accent { color: var(--brand-dark); font-weight: 700; }
+.office-bar { display: flex; gap: 8px; padding: 10px 12px; background: #fff; border-bottom: 1px solid var(--line); position: sticky; top: 0; z-index: 2; }
+.office-bar .btn.small { padding: 7px 14px; font-size: 12px; }
+.office-bar .spacer { flex: 1; }
+
+/* ── Apps simples ── */
+.pad { display: flex; flex-direction: column; height: 100%; }
+.pad textarea { flex: 1; border: 0; outline: none; resize: none; padding: 14px; font-family: "Consolas", monospace; font-size: 14px; background: #fff; }
+.calc { padding: 14px; display: grid; gap: 10px; background: var(--paper); height: 100%; }
+.calc .screen { background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 12px; text-align: right; font-size: 22px; font-variant-numeric: tabular-nums; }
+.calc .keys { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; flex: 1; }
+.calc .keys button { border: 1px solid var(--line); background: #fff; border-radius: 10px; font-size: 15px; cursor: pointer; }
+.calc .keys button:hover { background: #eef7f3; }
+.calc .keys button.eq { background: var(--brand); color: #fff; border-color: transparent; }
+
+.files { padding: 12px; }
+.files ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.files li { background: #fff; border: 1px solid var(--line); border-radius: 9px; padding: 9px 11px; font-size: 13px; }
+
+.lessons { padding: 14px; }
+.lessons a { display: block; background: #fff; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; text-decoration: none; color: var(--text); }
+.lessons a:hover { border-color: var(--brand); }
+
+.help { padding: 16px; font-size: 14px; line-height: 1.6; }
+.help h3 { margin-top: 0; }
+
+@media (max-width: 760px) {
+  .office { grid-template-columns: 1fr; }
+  .office-side { max-height: 40%; }
+  .paper { padding: 24px; min-height: auto; }
+  .desktop-icons { grid-auto-flow: column; grid-template-rows: repeat(3, auto); overflow-x: auto; max-width: 94vw; }
+}

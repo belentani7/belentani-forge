@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Simulador de ordenador · BELENTANI</title>
+  <meta name="description" content="Simulador de ordenador ficticio pero funcional: Office sencillo con plantillas, bloc de notas, calculadora, archivos y lecciones." />
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b1f3a'/%3E%3Cpath d='M14 16h36a4 4 0 0 1 4 4v16a4 4 0 0 1-4 4H30l-8 8v-8h-8a4 4 0 0 1-4-4V20a4 4 0 0 1 4-4z' fill='%2300a676'/%3E%3Cpath d='M32 40c-4-3-8-3-12-2v10c4-1 8-1 12 2 4-3 8-3 12-2V38c-4-1-8-1-12 2z' fill='%23ffb703'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="assets/css/sim.css" />
+</head>
+<body>
+  <div id="desktop" class="desktop" aria-label="Escritorio del simulador">
+    <div class="wallpaper" aria-hidden="true"></div>
+
+    <div class="desktop-icons" id="desktop-icons" role="list"></div>
+
+    <div class="windows" id="windows"></div>
+
+    <div class="taskbar">
+      <button class="start-btn" id="start-btn" type="button" aria-expanded="false" aria-controls="start-menu">
+        <span class="start-logo" aria-hidden="true">◆</span> Inicio
+      </button>
+      <div class="tasks" id="tasks"></div>
+      <div class="tray">
+        <span id="clock" class="clock" aria-live="off"></span>
+      </div>
+    </div>
+
+    <div class="start-menu" id="start-menu" hidden>
+      <div class="start-head">
+        <span class="avatar" aria-hidden="true">👤</span>
+        <div><strong id="start-user">Alumno</strong><small>Simulador educativo</small></div>
+      </div>
+      <div class="start-list" id="start-list"></div>
+      <div class="start-foot">
+        <button type="button" class="link" id="btn-help">Ayuda</button>
+        <button type="button" class="link" id="btn-off">Apagar</button>
+      </div>
+    </div>
+
+    <div class="screen-off" id="screen-off" hidden>
+      <div class="off-card">
+        <h2>Es ahora seguro apagar el ordenador.</h2>
+        <p>Tu trabajo se ha guardado en este navegador.</p>
+        <button type="button" class="btn" id="btn-restart">Reiniciar</button>
+      </div>
+    </div>
+
+    <div class="boot" id="boot">
+      <div class="boot-logo">BELENTANI<span>OS</span></div>
+      <div class="boot-bar"><i></i></div>
+      <p class="boot-msg">Preparando tu espacio de trabajo…</p>
+    </div>
+  </div>
+
+  <script src="assets/js/templates.js" defer></script>
+  <script src="assets/js/sim.js" defer></script>
+</body>
+</html>
