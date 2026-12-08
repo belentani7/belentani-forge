@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>belentani-forge</title>
+<meta name="description" content="Estándar de higiene y configuración base para repositorios del ecosistema **BELENTANI / NOIACORE / PVC-U**." />
+<meta name="theme-color" content="#30d158" />
+<meta name="color-scheme" content="light dark" />
+<style>
+:root{
+  --bg:#fbfbfd; --ink:#1d1d1f; --muted:#6e6e73; --line:rgba(0,0,0,.08);
+  --card:rgba(255,255,255,.6); --accent:#30d158; --accent2:#0a84ff;
+  --radius:22px; --maxw:980px;
+}
+@media (prefers-color-scheme:dark){
+  :root{ --bg:#000; --ink:#f5f5f7; --muted:#a1a1a6; --line:rgba(255,255,255,.12);
+    --card:rgba(28,28,30,.55); }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,Roboto,sans-serif;
+  color:var(--ink);background:var(--bg);line-height:1.5;
+  -webkit-font-smoothing:antialiased;letter-spacing:-.01em;
+}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(20px);
+  -webkit-backdrop-filter:saturate(180%) blur(20px);
+  background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:48px}
+.logo{font-weight:600;font-size:15px;letter-spacing:-.01em}
+.links{display:flex;gap:26px;list-style:none}
+.links a{color:var(--muted);text-decoration:none;font-size:13px;transition:color .25s}
+.links a:hover{color:var(--ink)}
+@media(max-width:640px){.links{display:none}}
+
+/* HERO */
+.hero{position:relative;text-align:center;padding:clamp(64px,12vh,150px) 0 40px;overflow:hidden}
+.hero .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600;margin-bottom:14px}
+.hero h1{font-size:clamp(38px,7.5vw,84px);font-weight:700;letter-spacing:-.03em;line-height:1.03;
+  background:linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--ink) 62%,transparent));
+  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+.hero p{max-width:620px;margin:22px auto 0;font-size:clamp(17px,2.4vw,22px);color:var(--muted);font-weight:400}
+.actions{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.btn{font-size:15px;font-weight:500;text-decoration:none;padding:12px 26px;border-radius:980px;
+  transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
+.btn:hover{transform:translateY(-1px)}
+.btn.primary{background:var(--accent);color:#fff}
+.btn.ghost{color:var(--accent);border:1px solid var(--line)}
+
+/* FLOATING IMAGE that mounts */
+.showcase{position:relative;margin:clamp(40px,7vw,90px) auto 0;max-width:760px;perspective:1400px}
+.float-stage{position:relative;will-change:transform}
+.float-img{
+  display:block;width:100%;height:auto;border-radius:var(--radius);
+  box-shadow:0 40px 80px -24px rgba(0,0,0,.35),0 8px 24px -8px rgba(0,0,0,.22);
+  transform:translate3d(0,32px,0) scale(.965);opacity:0;
+  transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity 1.1s cubic-bezier(.16,1,.3,1);
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+}
+.float-img.mounted{transform:translate3d(0,0,0) scale(1);opacity:1;
+  animation:floaty 7s ease-in-out 1.2s infinite}
+@keyframes floaty{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-16px,0)}}
+.glow{position:absolute;inset:-8% -6% auto;height:70%;z-index:-1;filter:blur(60px);opacity:.5;
+  background:radial-gradient(60% 60% at 50% 30%,var(--accent),transparent 70%)}
+
+/* SECTIONS */
+section{padding:clamp(56px,9vw,120px) 0}
+h2{font-size:clamp(28px,4.4vw,46px);font-weight:700;letter-spacing:-.02em;text-align:center;margin-bottom:14px}
+.lead{text-align:center;color:var(--muted);max-width:640px;margin:0 auto;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:44px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+  padding:28px;backdrop-filter:blur(10px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.card:hover{transform:translateY(-4px)}
+.card h3{font-size:18px;font-weight:600;margin-bottom:8px}
+.card p{color:var(--muted);font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px;list-style:none}
+.chips li{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:980px;padding:7px 15px}
+footer{padding:44px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .float-img{transition:none;animation:none!important;opacity:1;transform:none}
+  .card,.btn{transition:none}
+}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><span class="logo">belentani-forge</span>
+<ul class="links"><li><a href="#features">Características</a></li>
+<li><a href="#stack">Stack</a></li><li><a href="#about">Acerca de</a></li></ul></div></nav>
+
+<header class="hero"><div class="wrap">
+  <div class="eyebrow">Belentani-Forge</div>
+  <h1>belentani-forge</h1>
+  <p>Estándar de higiene y configuración base para repositorios del ecosistema **BELENTANI / NOIACORE / PVC-U**.</p>
+  <div class="actions">
+    <a class="btn primary" href="#features">Explorar</a>
+    <a class="btn ghost" href="#about">Saber más</a>
+  </div>
+  <div class="showcase"><div class="glow"></div><div class="float-stage">
+    <img class="float-img" id="pf" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9Ijc1MCIgdmlld0JveD0iMCAwIDEyMDAgNzUwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzMwZDE1OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBhODRmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI3NTAiIGZpbGw9InVybCgjZykiLz4KPGNpcmNsZSBjeD0iOTUwIiBjeT0iMTUwIiByPSIyMjAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjE0KSIvPgo8Y2lyY2xlIGN4PSIyMjAiIGN5PSI2MjAiIHI9IjI2MCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuMTApIi8+Cjx0ZXh0IHg9IjYwMCIgeT0iNDEwIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxTZWdvZSBVSSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwMCIgZm9udC13ZWlnaHQ9IjcwMCIKIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjkyKSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QkY8L3RleHQ+PC9zdmc+" alt="Vista del proyecto belentani-forge" loading="eager" decoding="async" />
+  </div></div>
+</div></header>
+
+<section id="features"><div class="wrap">
+  <h2>Diseñado con precisión</h2>
+  <p class="lead">Minimalista, elegante y claro. Cada detalle al servicio del contenido.</p>
+  <div class="grid">
+    <div class="card"><h3>Rápido</h3><p>Sin dependencias pesadas. Carga instantánea y render fluido.</p></div>
+    <div class="card"><h3>Accesible</h3><p>Contraste AA, foco visible y soporte de movimiento reducido.</p></div>
+    <div class="card"><h3>Responsive</h3><p>Tipografía y espaciado fluidos de móvil a escritorio.</p></div>
+    <div class="card"><h3>Coherente</h3><p>Tokens de color y escala únicos en todo el sistema.</p></div>
+  </div>
+</div></section>
+
+<section id="stack"><div class="wrap">
+  <h2>Stack</h2>
+  <ul class="chips"><li>belentani-forge</li></ul>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <h2>Acerca de belentani-forge</h2>
+  <p class="lead">Parte del ecosistema Belentani. Interfaz Apple-style: clara, silenciosa, enfocada en el producto.</p>
+</div></section>
+
+<footer><div class="wrap">© 2026 belentani-forge — Belentani / NOIACORE</div></footer>
+
+<script>
+(function(){
+  var img=document.getElementById('pf');
+  var stage=document.querySelector('.float-stage');
+  function mount(){ if(img) img.classList.add('mounted'); }
+  if(img){ if(img.complete) requestAnimationFrame(mount); else img.addEventListener('load',mount,{once:true});
+    img.addEventListener('error',function(){ img.alt=''; img.style.minHeight='220px'; mount(); },{once:true}); }
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce){
+    var raf=null;
+    window.addEventListener('pointermove',function(e){
+      if(raf) return; raf=requestAnimationFrame(function(){
+        var cx=(e.clientX/window.innerWidth-.5), cy=(e.clientY/window.innerHeight-.5);
+        if(stage) stage.style.transform='rotateX('+(-cy*6)+'deg) rotateY('+(cx*8)+'deg)';
+        raf=null;
+      });
+    },{passive:true});
+  }
+})();
+</script>
+</body>
+</html>
