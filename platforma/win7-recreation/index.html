@@ -18,7 +18,7 @@ body{background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53M
 .desktop-icon .label{word-wrap:break-word;line-height:1.2}
 /* ===== TASKBAR ===== */
 #taskbar{position:fixed;bottom:0;left:0;right:0;height:40px;background:linear-gradient(to bottom,#3a6ea5 0%,#2b5790 50%,#1e4472 51%,#2b5790 100%);border-top:1px solid #5a8fc9;box-shadow:0 -2px 8px rgba(0,0,0,.5);display:flex;align-items:center;z-index:9999}
-#start-btn{height:40px;padding:0 12px 0 8px;background:linear-gradient(to bottom,#5cb85c 0%,#4cae4c 50%,#3d8b3d 51%,#4cae4c 100%);border:none;border-right:1px solid #2d6a2d;cursor:pointer;display:flex;align-items:center;gap:6px;color:#fff;font-weight:bold;font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
+#start-btn{height:40px;padding:0 12px 0 8px;background:#5cb85c;border:none;border-right:1px solid #2d6a2d;cursor:pointer;display:flex;align-items:center;gap:6px;color:#0f172a;font-weight:bold;font-size:13px;text-shadow:0 1px 2px rgba(0,0,0,.5)}
 #start-btn:hover{background:linear-gradient(to bottom,#6fc96f 0%,#5cb85c 50%,#4cae4c 51%,#5cb85c 100%)}
 #start-btn .orb{width:28px;height:28px;background:radial-gradient(circle at 35% 35%,#8fe88f,#2d6a2d);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:16px;box-shadow:0 0 6px rgba(0,0,0,.4)}
 #taskbar-apps{flex:1;display:flex;align-items:center;padding:0 4px;gap:2px;overflow:hidden}
@@ -274,9 +274,9 @@ body{background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53M
       <div class="sm-item" data-app="notepad"><span class="sm-icon">📝</span>Bloc de notas</div>
       <div class="sm-item" data-app="calc"><span class="sm-icon">🧮</span>Calculadora</div>
       <div class="sm-item" data-app="paint"><span class="sm-icon">🎨</span>Paint</div>
-      <div class="sm-item" data-app="explorer"><span class="sm-icon">📁</span>Explorador de Windows</div>
+      <div class="sm-item" data-app="explorer"><span class="sm-icon">📝</span>Explorador de Windows</div>
       <div class="sm-item" data-app="cmd"><span class="sm-icon">⬛</span>Simbodo del sistema</div>
-      <div class="sm-item" data-app="ie"><span class="sm-icon">🌐</span>Internet Explorer</div>
+      <div class="sm-item" data-app="ie"><span class="sm-icon">🌝</span>Internet Explorer</div>
       <div class="sm-section">Todos los programas</div>
       <div class="sm-item" data-app="accessories"><span class="sm-icon">📂</span>Accesorios</div>
       <div class="sm-item" data-app="games"><span class="sm-icon">🎮</span>Juegos</div>
@@ -284,18 +284,18 @@ body{background:url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53M
     </div>
     <div class="sm-right">
       <div class="sm-item" data-action="documents"><span class="sm-icon">📄</span>Documentos</div>
-      <div class="sm-item" data-action="pictures"><span class="sm-icon">🖼️</span>Imágenes</div>
+      <div class="sm-item" data-action="pictures"><span class="sm-icon">🖼︝</span>Imágenes</div>
       <div class="sm-item" data-action="music"><span class="sm-icon">🎵</span>Música</div>
       <div class="sm-item" data-action="computer"><span class="sm-icon">💻</span>Equipo</div>
-      <div class="sm-item" data-action="control"><span class="sm-icon">⚙️</span>Panel de control</div>
-      <div class="sm-item" data-action="devices"><span class="sm-icon">🖨️</span>Dispositivos e impresoras</div>
+      <div class="sm-item" data-action="control"><span class="sm-icon">⚙︝</span>Panel de control</div>
+      <div class="sm-item" data-action="devices"><span class="sm-icon">🖨︝</span>Dispositivos e impresoras</div>
       <div class="sm-item" data-action="default"><span class="sm-icon">🔧</span>Programas predeterminados</div>
       <div class="sm-item" data-action="help"><span class="sm-icon">❓</span>Ayuda y soporte técnico</div>
-      <div class="sm-item" data-action="run"><span class="sm-icon">▶️</span>Ejecutar...</div>
+      <div class="sm-item" data-action="run"><span class="sm-icon">▶︝</span>Ejecutar...</div>
     </div>
   </div>
   <div class="sm-footer">
-    <button class="sm-footer-btn" id="sm-shutdown">⏻ Apagar</button>
+    <button class="sm-footer-btn" id="sm-shutdown">❻ Apagar</button>
     <button class="sm-footer-btn" id="sm-restart">↻ Reiniciar</button>
     <button class="sm-footer-btn" id="sm-lock">🔒 Bloquear</button>
   </div>
@@ -317,9 +317,9 @@ const state = {
 /* ===== DESKTOP ICONS ===== */
 const desktopIcons = [
   {id:'computer',label:'Equipo',icon:'💻',x:20,y:20},
-  {id:'recycle',label:'Papelera de reciclaje',icon:'🗑️',x:20,y:110},
-  {id:'docs',label:'Documentos',icon:'📁',x:20,y:200},
-  {id:'ie',label:'Internet Explorer',icon:'🌐',x:20,y:290},
+  {id:'recycle',label:'Papelera de reciclaje',icon:'🗑︝',x:20,y:110},
+  {id:'docs',label:'Documentos',icon:'📝',x:20,y:200},
+  {id:'ie',label:'Internet Explorer',icon:'🌝',x:20,y:290},
   {id:'notepad',label:'Bloc de notas',icon:'📝',x:110,y:20},
   {id:'calc',label:'Calculadora',icon:'🧮',x:110,y:110},
   {id:'paint',label:'Paint',icon:'🎨',x:110,y:200},
@@ -539,9 +539,9 @@ function launchApp(app){
     notepad: {title:'Bloc de notas',icon:'📝',w:500,h:350,content:notepadHTML(),app:'notepad'},
     calc: {title:'Calculadora',icon:'🧮',w:280,h:360,content:calcHTML(),app:'calc'},
     paint: {title:'Paint',icon:'🎨',w:600,h:450,content:paintHTML(),app:'paint'},
-    explorer: {title:'Explorador de Windows',icon:'📁',w:700,h:450,content:explorerHTML(),app:'explorer'},
+    explorer: {title:'Explorador de Windows',icon:'📝',w:700,h:450,content:explorerHTML(),app:'explorer'},
     cmd: {title:'Símbodo del sistema',icon:'⬛',w:600,h:350,content:cmdHTML(),app:'cmd'},
-    ie: {title:'Internet Explorer',icon:'🌐',w:800,h:500,content:ieHTML(),app:'ie'},
+    ie: {title:'Internet Explorer',icon:'🌝',w:800,h:500,content:ieHTML(),app:'ie'},
     computer: {title:'Equipo',icon:'💻',w:700,h:450,content:explorerHTML(),app:'explorer'},
   };
   const a = apps[app] || apps.notepad;
@@ -555,7 +555,7 @@ function notepadHTML(){
 
 function calcHTML(){
   return `<div class="calc"><div class="calc-display" id="calc-display">0</div><div class="calc-buttons">
-    <button class="calc-btn clear" data-key="C">C</button><button class="calc-btn" data-key="CE">CE</button><button class="calc-btn" data-key="back">←</button><button class="calc-btn op" data-key="/">÷</button>
+    <button class="calc-btn clear" data-key="C">C</button><button class="calc-btn" data-key="CE">CE</button><button class="calc-btn" data-key="back">↝</button><button class="calc-btn op" data-key="/">÷</button>
     <button class="calc-btn" data-key="7">7</button><button class="calc-btn" data-key="8">8</button><button class="calc-btn" data-key="9">9</button><button class="calc-btn op" data-key="*">×</button>
     <button class="calc-btn" data-key="4">4</button><button class="calc-btn" data-key="5">5</button><button class="calc-btn" data-key="6">6</button><button class="calc-btn op" data-key="-">−</button>
     <button class="calc-btn" data-key="1">1</button><button class="calc-btn" data-key="2">2</button><button class="calc-btn" data-key="3">3</button><button class="calc-btn op" data-key="+">+</button>
@@ -566,9 +566,9 @@ function calcHTML(){
 function paintHTML(){
   return `<div class="paint">
     <div class="paint-toolbar">
-      <button class="paint-tool active" data-tool="brush" title="Pincel">🖌️</button>
+      <button class="paint-tool active" data-tool="brush" title="Pincel">🖌︝</button>
       <button class="paint-tool" data-tool="eraser" title="Borrador">🧹</button>
-      <button class="paint-tool" data-tool="line" title="Línea">📏</button>
+      <button class="paint-tool" data-tool="line" title="Línea">📝</button>
       <button class="paint-tool" data-tool="rect" title="Rectángulo">⬜</button>
       <button class="paint-tool" data-tool="circle" title="Círculo">⭕</button>
       <button class="paint-tool" data-tool="fill" title="Relleno">🪣</button>
@@ -584,22 +584,22 @@ function paintHTML(){
 function explorerHTML(){
   return `<div class="explorer">
     <div class="explorer-toolbar">
-      <button class="explorer-btn">⬅️ Atrás</button>
-      <button class="explorer-btn">➡️ Adelante</button>
-      <button class="explorer-btn">⬆️ Arriba</button>
+      <button class="explorer-btn">⬅︝ Atrás</button>
+      <button class="explorer-btn">➡︝ Adelante</button>
+      <button class="explorer-btn">⬆︝ Arriba</button>
       <div class="explorer-path">Equipo</div>
-      <button class="explorer-btn">🔍 Buscar</button>
+      <button class="explorer-btn">🔝 Buscar</button>
     </div>
     <div class="explorer-body">
       <div class="explorer-sidebar">
         <div class="explorer-sidebar-item active">💻 Equipo</div>
-        <div class="explorer-sidebar-item">📁 Documentos</div>
-        <div class="explorer-sidebar-item">🖼️ Imágenes</div>
+        <div class="explorer-sidebar-item">📝 Documentos</div>
+        <div class="explorer-sidebar-item">🖼︝ Imágenes</div>
         <div class="explorer-sidebar-item">🎵 Música</div>
         <div class="explorer-sidebar-item">🎬 Vídeos</div>
-        <div class="explorer-sidebar-item">⬇️ Descargas</div>
-        <div class="explorer-sidebar-item">🗑️ Papelera</div>
-        <div class="explorer-sidebar-item">🌐 Red</div>
+        <div class="explorer-sidebar-item">⬇︝ Descargas</div>
+        <div class="explorer-sidebar-item">🗑︝ Papelera</div>
+        <div class="explorer-sidebar-item">🌝 Red</div>
       </div>
       <div class="explorer-content" id="explorer-content"></div>
     </div>
@@ -613,12 +613,12 @@ function cmdHTML(){
 function ieHTML(){
   return `<div style="display:flex;flex-direction:column;height:100%">
     <div style="height:32px;background:#f0f0f0;border-bottom:1px solid #ccc;display:flex;align-items:center;padding:0 4px;gap:4px">
-      <button class="explorer-btn">⬅️</button><button class="explorer-btn">➡️</button><button class="explorer-btn">🔄</button><button class="explorer-btn">🏠</button>
+      <button class="explorer-btn">⬅︝</button><button class="explorer-btn">➡︝</button><button class="explorer-btn">🔄</button><button class="explorer-btn">🝠</button>
       <input type="text" value="http://www.bing.com" style="flex:1;height:22px;border:1px solid #999;padding:0 4px;font-size:11px">
       <button class="explorer-btn">Ir</button>
     </div>
     <div style="flex:1;display:flex;align-items:center;justify-content:center;background:#fff;color:#666;font-size:14px">
-      <div style="text-align:center"><div style="font-size:48px;margin-bottom:16px">🌐</div><div>Internet Explorer</div><div style="font-size:11px;margin-top:8px">Página de inicio: Bing</div></div>
+      <div style="text-align:center"><div style="font-size:48px;margin-bottom:16px">🌝</div><div>Internet Explorer</div><div style="font-size:11px;margin-top:8px">Página de inicio: Bing</div></div>
     </div>
   </div>`;
 }
@@ -686,11 +686,11 @@ function initExplorer(win){
   const items = [
     {icon:'💻',name:'Disco local (C:)'},
     {icon:'💿',name:'Unidad DVD (D:)'},
-    {icon:'📁',name:'Documentos'},
-    {icon:'🖼️',name:'Imágenes'},
+    {icon:'📝',name:'Documentos'},
+    {icon:'🖼︝',name:'Imágenes'},
     {icon:'🎵',name:'Música'},
     {icon:'🎬',name:'Vídeos'},
-    {icon:'⬇️',name:'Descargas'},
+    {icon:'⬇︝',name:'Descargas'},
   ];
   items.forEach(it=>{
     const el=document.createElement('div');
@@ -735,7 +735,7 @@ function showContextMenu(e,type){
   menu.style.left = e.clientX+'px';
   menu.style.top = e.clientY+'px';
   const items = type==='desktop' ? [
-    {label:'Ver',icon:'👁️',action:()=>{}},
+    {label:'Ver',icon:'👝︝',action:()=>{}},
     {label:'Ordenar por',icon:'📊',action:()=>{}},
     {sep:true},
     {label:'Actualizar',icon:'🔄',action:()=>location.reload()},
@@ -743,7 +743,7 @@ function showContextMenu(e,type){
     {label:'Nuevo',icon:'📄',submenu:true},
     {sep:true},
     {label:'Personalizar',icon:'🎨',action:()=>alert('Personalizar escritorio')},
-    {label:'Resolver pantalla',icon:'🖥️',action:()=>alert('Resolución: 1920x1080')},
+    {label:'Resolver pantalla',icon:'🖥︝',action:()=>alert('Resolución: 1920x1080')},
     {label:'Gadgets',icon:'📊',action:()=>alert('Gadgets')},
   ] : [];
   items.forEach(it=>{

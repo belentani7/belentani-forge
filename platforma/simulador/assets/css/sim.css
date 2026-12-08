@@ -83,7 +83,7 @@ button { font-family: inherit; }
 }
 .start-btn {
   height: 40px; padding: 0 16px; border: 0; border-radius: 999px; cursor: pointer;
-  background: linear-gradient(180deg, #00c98d, var(--brand-dark)); color: #fff;
+  background: #00c98d; color: #064a3b;
   font-weight: 800; display: flex; align-items: center; gap: 8px;
 }
 .start-logo { color: var(--warm); }
