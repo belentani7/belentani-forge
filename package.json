@@ -1,0 +1,12 @@
+{
+  "name": "belentani-forge",
+  "version": "1.0.0",
+  "description": "Belentani Forge — estándar de higiene y plataforma reutilizable para el ecosistema BELENTANI / NOIACORE / PVC-U.",
+  "private": true,
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "build": "echo \"Sitio estático — no requiere build\"",
+    "check": "echo \"OK\""
+  },
+  "license": "MIT"
+}
