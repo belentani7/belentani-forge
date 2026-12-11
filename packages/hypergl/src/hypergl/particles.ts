@@ -3,9 +3,8 @@
  * Graceful degradation if tsparticles fails to load (common on restricted environments)
  */
 
-import type { Engine as EngineType } from '@tsparticles/engine';
 import { loadSlim } from '@tsparticles/slim';
-import type { Container } from '@tsparticles/engine';
+
 
 export interface ParticlesConfig {
   count: number;
