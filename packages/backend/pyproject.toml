@@ -1,0 +1,201 @@
+[project]
+name = "belentani-backend"
+version = "2.0.0"
+description = "BELENTANI Backend API — FastAPI + PostgreSQL + pgvector + MCP Server + Redis + Celery. Production-ready with full testing, monitoring, and CI/CD."
+readme = "README.md"
+requires-python = ">=3.12"
+license = {text = "MIT"}
+authors = [
+  {name = "Pedro Marcos Santos Belentani", email = "pedro@belentani.com"}
+]
+keywords = ["fastapi", "postgresql", "pgvector", "mcp", "rag", "cybersecurity", "education", "redis", "celery"]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Security",
+  "Topic :: Internet :: WWW/HTTP :: HTTP Servers"
+]
+dependencies = [
+  "fastapi==0.115.6",
+  "uvicorn[standard]==0.32.1",
+  "sqlalchemy==2.0.36",
+  "asyncpg==0.30.0",
+  "pgvector==0.3.6",
+  "pydantic-settings==2.6.1",
+  "python-jose[cryptography]==3.3.0",
+  "mcp==1.2.0",
+  "python-multipart==0.0.9",
+  "alembic==1.13.1",
+  "passlib[bcrypt]==1.7.4",
+  "httpx==0.27.2",
+  "tenacity==8.2.3",
+  "redis==5.0.1",
+  "celery==5.4.0",
+  "psycopg[pool]==3.2.0",
+  "pydantic[email]==2.9.0",
+  "python-dotenv==1.0.1",
+  "structlog==24.1.0",
+  "prometheus-client==0.19.0",
+  "fastapi-cache2==0.2.0",
+  "slowapi==0.1.9"
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest==8.3.3",
+  "pytest-asyncio==0.23.7",
+  "pytest-cov==5.0.0",
+  "pytest-mock==3.14.0",
+  "pytest-xdist==3.5.0",
+  "ruff==0.5.7",
+  "pyright==1.1.384",
+  "httpx==0.27.2",
+  "faker==25.0.0",
+  "factory-boy==3.3.0",
+  "coverage==7.4.0",
+  "mypy==1.10.0",
+  "types-psycopg==3.1.0"
+]
+docs = [
+  "sphinx==7.4.0",
+  "sphinx-rtd-theme==2.0.0",
+  "sphinx-autodoc2==2.1.0"
+]
+
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+select = ["E", "F", "I", "N", "W", "UP", "B", "C4", "PTH", "T20", "SIM", "RET", "ARG", "ERA", "PL", "TRY", "NPY", "RSE", "SFS", "TID", "TCH", "INT"]
+ignore = ["D100", "D101", "D102", "D103", "D104", "D105", "D107", "ANN001", "ANN002", "ANN003", "ANN201", "ANN202", "ANN204", "ANN401"]
+fixable = ["ALL"]
+unfixable = ["T20"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "lf"
+docstring-code-format = true
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S101", "D100", "D101", "D102", "D103", "D104", "D105", "D107"]
+
+[tool.pyright]
+strict = true
+pythonVersion = "3.12"
+typeCheckingMode = "strict"
+reportMissingTypeStubs = false
+reportUnknownMemberType = false
+reportUnknownParameterType = false
+reportUnknownVariableType = false
+reportUnknownLambdaType = false
+reportUnusedParameter = true
+reportUnusedVariable = true
+include = ["app"]
+exclude = ["**/migrations/**", "**/__pycache__/**", ".venv", "venv"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = "-v --tb=short --strict-markers --strict-config"
+markers = [
+  "unit: Unit tests",
+  "integration: Integration tests",
+  "e2e: End-to-end tests",
+  "slow: Slow tests",
+  "db: Tests requiring database",
+  "redis: Tests requiring redis",
+  "mcp: Tests requiring MCP server"
+]
+filterwarnings = [
+  "ignore::DeprecationWarning",
+  "ignore::PendingDeprecationWarning"
+]
+
+[tool.coverage.run]
+source = ["app"]
+omit = ["tests/*", "*/migrations/*", "*/conftest.py"]
+branch = true
+parallel = true
+concurrency = "multiprocessing"
+
+[tool.coverage.report]
+exclude_lines = [
+  "pragma: no cover",
+  "def __repr__",
+  "raise AssertionError",
+  "raise NotImplementedError",
+  "if __name__ == .__main__.:"
+]
+precision = 2
+show_missing = true
+skip_covered = false
+
+[tool.coverage.html]
+directory = "htmlcov"
+
+[tool.mypy]
+python_version = "3.12"
+strict = true
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+implicit_reexport = true
+namespace_packages = true
+allow_untyped_globals = false
+ignore_missing_imports = true
+follow_imports = "normal"
+files = ["app"]
+exclude = ["**/migrations/**", "**/__pycache__/**"]
+
+[tool.alembic]
+script_location = "app/db/migrations"
+version_path_separator = "os"
+file_template = "%%Y%%m%%d_%%H%%M%%S_%%(rev)s_%%(slug)s"
+
+[tool.commitizen]
+name = "cz_conventional_commits"
+version = "2.0.0"
+tag_format = "$version"
+version_files = ["pyproject.toml"]
+major_version_zero = false
+update_changelog_on_bump = true
+
+[tool.pre-commit-hooks]
+- id = "ruff"
+  name = "ruff"
+  entry = "ruff check --fix"
+  language = "system"
+  types = ["python"]
+- id = "ruff-format"
+  name = "ruff-format"
+  entry = "ruff format"
+  language = "system"
+  types = ["python"]
+- id = "pyright"
+  name = "pyright"
+  entry = "pyright"
+  language = "system"
+  types = ["python"]
+- id = "pytest"
+  name = "pytest"
+  entry = "pytest"
+  language = "system"
+  types = ["python"]
+  pass_filenames = false

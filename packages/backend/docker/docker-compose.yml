@@ -1,0 +1,66 @@
+version: '3.8'
+
+services:
+  postgres:
+    image: pgvector/pgvector:pg16
+    container_name: belentani-postgres
+    environment:
+      POSTGRES_USER: belentani
+      POSTGRES_PASSWORD: belentani
+      POSTGRES_DB: belentani_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U belentani -d belentani_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    networks:
+      - belentani-network
+
+  backend:
+    build:
+      context: ..
+      dockerfile: docker/Dockerfile
+    container_name: belentani-backend
+    environment:
+      DATABASE_URL: postgresql+asyncpg://belentani:belentani@postgres:5432/belentani_db
+      ENVIRONMENT: production
+      SECRET_KEY: ${SECRET_KEY:-CHANGE_ME_IN_PRODUCTION}
+      CORS_ORIGINS: '["https://belentani.es", "https://www.belentani.es"]'
+      OFFLINE_MODE: "true"
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    volumes:
+      - ./assets:/app/assets
+    networks:
+      - belentani-network
+    restart: unless-stopped
+
+  # Optional: MCP server as separate service for remote access
+  # mcp-server:
+  #   build:
+  #     context: ..
+  #     dockerfile: docker/Dockerfile
+  #   container_name: belentani-mcp
+  #   command: ["python", "-m", "app.mcp_server.server"]
+  #   environment:
+  #     DATABASE_URL: postgresql+asyncpg://belentani:belentani@postgres:5432/belentani_db
+  #     MCP_TRANSPORT: "sse"
+  #   depends_on:
+  #     postgres:
+  #       condition: service_healthy
+  #   networks:
+  #     - belentani-network
+
+volumes:
+  postgres_data:
+
+networks:
+  belentani-network:
+    driver: bridge

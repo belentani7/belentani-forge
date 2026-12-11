@@ -1,0 +1,100 @@
+{
+  "name": "@belentani/hypergl",
+  "version": "2.0.0",
+  "description": "BELENTANI HYPERGL — Production WebGL engine: Three.js, InstancedMesh, ShaderMaterial, adaptive quality for Intel UHD 620. React Three Fiber + Drei + GSAP + Postprocessing + LYGIA shaders.",
+  "author": "Pedro Marcos Santos Belentani (BELENTANI)",
+  "license": "MIT",
+  "keywords": [
+    "webgl",
+    "threejs",
+    "instancedmesh",
+    "shader",
+    "react-three-fiber",
+    "drei",
+    "gsap",
+    "postprocessing",
+    "lygia",
+    "belentani",
+    "noiacore"
+  ],
+  "homepage": "https://hypergl.belentani.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/belentani/belentani-forge"
+  },
+  "bugs": {
+    "url": "https://github.com/belentani/belentani-forge/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./react": {
+      "types": "./dist/react.d.ts",
+      "import": "./dist/react.js"
+    },
+    "./shaders": {
+      "import": "./dist/shaders/"
+    },
+    "./styles.css": "./dist/styles.css"
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc && vite build",
+    "preview": "vite preview --port 4173",
+    "check": "tsc --noEmit",
+    "lint": "eslint src --ext ts,tsx",
+    "lint:fix": "eslint src --ext ts,tsx --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:ui": "vitest --ui",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit",
+    "docs": "typedoc --out docs/api src"
+  },
+  "peerDependencies": {
+    "react": ">=18",
+    "react-dom": ">=18",
+    "three": ">=0.160"
+  },
+  "dependencies": {
+    "gsap": "^3.12.5",
+    "three": "^0.170.0",
+    "@react-three/fiber": "^9.0.0",
+    "@react-three/drei": "^9.100.0",
+    "postprocessing": "^6.35.0",
+    "clsx": "^2.1.0",
+    "tailwind-merge": "^2.5.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@types/three": "^0.170.0",
+    "@vitejs/plugin-react": "^4.3.0",
+    "typescript": "^5.6.0",
+    "vite": "^5.4.0",
+    "vite-plugin-dts": "^4.0.0",
+    "eslint": "^9.10.0",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.0",
+    "prettier": "^3.3.0",
+    "vitest": "^2.1.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "@playwright/test": "^1.47.0",
+    "jsdom": "^25.0.0",
+    "typedoc": "^0.26.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "@belentani/mcp-client",
+  "version": "2.0.0",
+  "description": "BELENTANI MCP Client — TypeScript client for MCP (Model Context Protocol) servers. Full implementation with transport abstraction, session management, and type-safe tool/call handling.",
+  "author": "Pedro Marcos Santos Belentani (BELENTANI)",
+  "license": "MIT",
+  "keywords": [
+    "mcp",
+    "model-context-protocol",
+    "client",
+    "typescript",
+    "belentani",
+    "noiacore"
+  ],
+  "homepage": "https://mcp.belentani.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/belentani/belentani-forge"
+  },
+  "bugs": {
+    "url": "https://github.com/belentani/belentani-forge/issues"
+  },
+  "type": "module",
+  "main": "./dist/index.js",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "require": "./dist/index.cjs"
+    },
+    "./transports": {
+      "types": "./dist/transports.d.ts",
+      "import": "./dist/transports.js"
+    }
+  },
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc",
+    "check": "tsc --noEmit",
+    "lint": "eslint src --ext ts",
+    "lint:fix": "eslint src --ext ts --fix",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:coverage": "vitest run --coverage",
+    "test:ui": "vitest --ui",
+    "typecheck": "tsc --noEmit",
+    "docs": "typedoc --out docs/api src"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.5.0",
+    "zod": "^3.23.0",
+    "eventsource-parser": "^3.0.0",
+    "ws": "^8.18.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "@types/ws": "^8.5.0",
+    "typescript": "^5.6.0",
+    "eslint": "^9.10.0",
+    "prettier": "^3.3.0",
+    "vitest": "^2.1.0",
+    "@vitest/coverage-v8": "^2.1.0",
+    "@playwright/test": "^1.47.0",
+    "jsdom": "^25.0.0",
+    "typedoc": "^0.26.0"
+  },
+  "engines": {
+    "node": ">=22.0.0"
+  }
+}

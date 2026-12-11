@@ -1,12 +1,81 @@
 {
   "name": "belentani-forge",
-  "version": "1.0.0",
-  "description": "Belentani Forge — estándar de higiene y plataforma reutilizable para el ecosistema BELENTANI / NOIACORE / PVC-U.",
+  "version": "2.0.0",
   "private": true,
-  "scripts": {
-    "start": "python -m http.server 8000",
-    "build": "echo \"Sitio estático — no requiere build\"",
-    "check": "echo \"OK\""
+  "description": "BELENTANI FORGE — Monorepo: WebGL engine (hypergl), Backend API (FastAPI), UI components, Web app, MCP client. Production-ready with full CI/CD, testing, and quality gates.",
+  "author": "Pedro Marcos Santos Belentani (BELENTANI)",
+  "license": "MIT",
+  "keywords": [
+    "monorepo",
+    "webgl",
+    "threejs",
+    "fastapi",
+    "react",
+    "nextjs",
+    "typescript",
+    "postgresql",
+    "mcp",
+    "belentani",
+    "noiacore"
+  ],
+  "homepage": "https://forge.belentani.dev",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/belentani/belentani-forge"
   },
-  "license": "MIT"
+  "bugs": {
+    "url": "https://github.com/belentani/belentani-forge/issues"
+  },
+  "engines": {
+    "node": ">=22.0.0",
+    "pnpm": ">=9.0.0"
+  },
+  "packageManager": "pnpm@9.15.0",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"pnpm run dev:hypergl\" \"pnpm run dev:backend\" \"pnpm run dev:web\"",
+    "dev:hypergl": "pnpm run dev --filter=@belentani/hypergl",
+    "dev:backend": "pnpm run dev --filter=@belentani/backend",
+    "dev:web": "pnpm run dev --filter=@belentani/web",
+    "build": "pnpm run build --workspaces --if-present",
+    "build:hypergl": "pnpm run build --filter=@belentani/hypergl",
+    "build:backend": "pnpm run build --filter=@belentani/backend",
+    "build:web": "pnpm run build --filter=@belentani/web",
+    "build:ui": "pnpm run build --filter=@belentani/ui",
+    "build:mcp-client": "pnpm run build --filter=@belentani/mcp-client",
+    "check": "pnpm run check --workspaces --if-present",
+    "lint": "pnpm run lint --workspaces --if-present",
+    "lint:fix": "pnpm run lint:fix --workspaces --if-present",
+    "test": "pnpm run test --workspaces --if-present",
+    "test:coverage": "pnpm run test:coverage --workspaces --if-present",
+    "typecheck": "pnpm run typecheck --workspaces --if-present",
+    "quality:check": "pnpm run check && pnpm run lint && pnpm run test && pnpm run build",
+    "db:migrate": "pnpm run db:migrate --filter=@belentani/backend",
+    "db:seed": "pnpm run db:seed --filter=@belentani/backend",
+    "db:generate": "pnpm run db:generate --filter=@belentani/backend",
+    "prepare": "husky install",
+    "precommit": "lint-staged",
+    "release": "changeset publish",
+    "version": "changeset version"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0",
+    "typescript": "^5.6.0",
+    "husky": "^9.1.0",
+    "lint-staged": "^15.2.0",
+    "@changesets/cli": "^2.27.0",
+    "eslint": "^9.10.0",
+    "prettier": "^3.3.0"
+  },
+  "pnpm": {
+    "overrides": {
+      "react": "^19.0.0",
+      "react-dom": "^19.0.0",
+      "@types/react": "^19.0.0",
+      "@types/react-dom": "^19.0.0"
+    }
+  }
 }
