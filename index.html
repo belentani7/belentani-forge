@@ -1,151 +1,222 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title>belentani-forge</title>
-<meta name="description" content="Estándar de higiene y configuración base para repositorios del ecosistema **BELENTANI / NOIACORE / PVC-U**." />
-<meta name="theme-color" content="#30d158" />
-<meta name="color-scheme" content="light dark" />
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Belentani Forge — monorepo</title>
+<meta name="description" content="Monorepo del ecosistema Belentani: aplicación Next.js 15, motor WebGL hypergl, backend FastAPI, componentes UI y cliente MCP. Entrada del repositorio y mapa de paquetes." />
+<meta name="theme-color" content="#0f1216" />
+<meta name="color-scheme" content="dark" />
 <style>
-:root{
-  --bg:#fbfbfd; --ink:#1d1d1f; --muted:#6e6e73; --line:rgba(0,0,0,.08);
-  --card:rgba(255,255,255,.6); --accent:#30d158; --accent2:#0a84ff;
-  --radius:22px; --maxw:980px;
-}
-@media (prefers-color-scheme:dark){
-  :root{ --bg:#000; --ink:#f5f5f7; --muted:#a1a1a6; --line:rgba(255,255,255,.12);
-    --card:rgba(28,28,30,.55); }
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
-  font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","Segoe UI",system-ui,Roboto,sans-serif;
-  color:var(--ink);background:var(--bg);line-height:1.5;
-  -webkit-font-smoothing:antialiased;letter-spacing:-.01em;
-}
-.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
-nav{position:sticky;top:0;z-index:50;backdrop-filter:saturate(180%) blur(20px);
-  -webkit-backdrop-filter:saturate(180%) blur(20px);
-  background:color-mix(in srgb,var(--bg) 72%,transparent);border-bottom:1px solid var(--line)}
-nav .wrap{display:flex;align-items:center;justify-content:space-between;height:48px}
-.logo{font-weight:600;font-size:15px;letter-spacing:-.01em}
-.links{display:flex;gap:26px;list-style:none}
-.links a{color:var(--muted);text-decoration:none;font-size:13px;transition:color .25s}
-.links a:hover{color:var(--ink)}
-@media(max-width:640px){.links{display:none}}
+  :root{
+    --steel:#0f1216;
+    --steel-2:#151a20;
+    --ink:#e9eef4;
+    --dim:#93a1af;
+    --faint:#61707e;
+    --line:#242c35;
+    --grid:rgba(255,107,53,.09);
+    --molt:#ff6b35;
+    --hot:#ffb07a;
+    --mono:"Cascadia Mono",Consolas,"Courier New",monospace;
+    --sans:"Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    background:var(--steel);color:var(--ink);font-family:var(--sans);line-height:1.58;
+    -webkit-font-smoothing:antialiased;
+    background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+    background-size:56px 56px;
+    background-position:center top;
+  }
+  a{color:inherit}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--molt);color:#0f1216;padding:.6rem 1rem;z-index:100}
+  .skip:focus{left:1rem;top:1rem}
+  :focus-visible{outline:2px solid var(--molt);outline-offset:3px}
+  .shell{max-width:1180px;margin:0 auto;padding:0 clamp(20px,3.6vw,44px)}
 
-/* HERO */
-.hero{position:relative;text-align:center;padding:clamp(64px,12vh,150px) 0 40px;overflow:hidden}
-.hero .eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);font-weight:600;margin-bottom:14px}
-.hero h1{font-size:clamp(38px,7.5vw,84px);font-weight:700;letter-spacing:-.03em;line-height:1.03;
-  background:linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--ink) 62%,transparent));
-  -webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
-.hero p{max-width:620px;margin:22px auto 0;font-size:clamp(17px,2.4vw,22px);color:var(--muted);font-weight:400}
-.actions{margin-top:34px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
-.btn{font-size:15px;font-weight:500;text-decoration:none;padding:12px 26px;border-radius:980px;
-  transition:transform .3s cubic-bezier(.2,.8,.2,1),opacity .3s}
-.btn:hover{transform:translateY(-1px)}
-.btn.primary{background:var(--accent);color:#064a3b}
-.btn.ghost{color:var(--ink);border:1px solid var(--line)}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0;border-bottom:1px solid var(--line)}
+  .top .mark{display:flex;align-items:center;gap:12px}
+  .top .mark .glyph{width:12px;height:12px;background:var(--molt);transform:rotate(45deg);box-shadow:0 0 18px rgba(255,107,53,.55)}
+  .top .mark span{font-family:var(--mono);font-size:.74rem;letter-spacing:.24em;text-transform:uppercase;color:var(--dim)}
+  .top nav{display:flex;gap:clamp(12px,2vw,26px);font-size:.82rem;color:var(--dim)}
+  .top nav a{text-decoration:none}
+  .top nav a:hover{color:var(--hot)}
 
-/* FLOATING IMAGE that mounts */
-.showcase{position:relative;margin:clamp(40px,7vw,90px) auto 0;max-width:760px;perspective:1400px}
-.float-stage{position:relative;will-change:transform}
-.float-img{
-  display:block;width:100%;height:auto;border-radius:var(--radius);
-  box-shadow:0 40px 80px -24px rgba(0,0,0,.35),0 8px 24px -8px rgba(0,0,0,.22);
-  transform:translate3d(0,32px,0) scale(.965);opacity:0;
-  transition:transform 1.1s cubic-bezier(.16,1,.3,1),opacity 1.1s cubic-bezier(.16,1,.3,1);
-  background:linear-gradient(135deg,var(--accent),var(--accent2));
-}
-.float-img.mounted{transform:translate3d(0,0,0) scale(1);opacity:1;
-  animation:floaty 7s ease-in-out 1.2s infinite}
-@keyframes floaty{0%,100%{transform:translate3d(0,0,0)}50%{transform:translate3d(0,-16px,0)}}
-.glow{position:absolute;inset:-8% -6% auto;height:70%;z-index:-1;filter:blur(60px);opacity:.5;
-  background:radial-gradient(60% 60% at 50% 30%,var(--accent),transparent 70%)}
+  .hero{padding:clamp(52px,9vw,104px) 0 clamp(30px,5vw,52px)}
+  .hero .kicker{font-family:var(--mono);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--molt);margin-bottom:16px}
+  .hero h1{font-family:var(--serif);font-weight:400;font-size:clamp(2.6rem,6.4vw,4.9rem);line-height:1.0;letter-spacing:-.028em;max-width:16ch}
+  .hero h1 em{font-style:italic;color:var(--hot)}
+  .hero p{margin-top:22px;max-width:56ch;color:var(--dim);font-size:1.02rem}
+  .hero .stackline{display:flex;flex-wrap:wrap;gap:8px;margin-top:26px;list-style:none}
+  .hero .stackline li{font-family:var(--mono);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--hot);border:1px solid rgba(255,107,53,.35);background:rgba(255,107,53,.07);border-radius:3px;padding:.32rem .6rem}
 
-/* SECTIONS */
-section{padding:clamp(56px,9vw,120px) 0}
-h2{font-size:clamp(28px,4.4vw,46px);font-weight:700;letter-spacing:-.02em;text-align:center;margin-bottom:14px}
-.lead{text-align:center;color:var(--muted);max-width:640px;margin:0 auto;font-size:18px}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:44px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
-  padding:28px;backdrop-filter:blur(10px);transition:transform .4s cubic-bezier(.2,.8,.2,1)}
-.card:hover{transform:translateY(-4px)}
-.card h3{font-size:18px;font-weight:600;margin-bottom:8px}
-.card p{color:var(--muted);font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:36px;list-style:none}
-.chips li{font-size:13px;color:var(--muted);border:1px solid var(--line);border-radius:980px;padding:7px 15px}
-footer{padding:44px 0;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+  .main-grid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.85fr);gap:clamp(20px,4vw,48px);padding-bottom:clamp(40px,6vw,72px)}
+  @media (max-width:900px){.main-grid{grid-template-columns:1fr}}
 
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  .float-img{transition:none;animation:none!important;opacity:1;transform:none}
-  .card,.btn{transition:none}
-}
+  .panel{border:1px solid var(--line);background:rgba(21,26,32,.88);backdrop-filter:blur(6px)}
+  .panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line)}
+  .panel-head h2{font-family:var(--mono);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:400}
+  .panel-head span{font-family:var(--mono);font-size:.64rem;color:var(--faint)}
+
+  .pkg{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) auto;gap:12px 20px;align-items:baseline;padding:15px 18px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .2s ease}
+  .pkg:last-child{border-bottom:0}
+  .pkg:hover,.pkg:focus-visible{background:rgba(255,107,53,.07)}
+  .pkg .name{font-family:var(--mono);font-size:.86rem;color:var(--ink)}
+  .pkg .name small{display:block;font-family:var(--sans);font-size:.74rem;color:var(--faint);margin-top:2px}
+  .pkg:hover .name{color:var(--hot)}
+  .pkg .what{color:var(--dim);font-size:.85rem}
+  .pkg .kind{font-family:var(--mono);font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);justify-self:end;white-space:nowrap}
+  @media (max-width:660px){.pkg{grid-template-columns:1fr;gap:4px}.pkg .kind{justify-self:start;margin-top:4px}}
+
+  .side{display:grid;gap:18px;align-content:start}
+  .launch{display:flex;flex-direction:column;gap:10px;padding:18px}
+  .launch h3{font-family:var(--serif);font-size:1.15rem;font-weight:400}
+  .launch p{color:var(--dim);font-size:.86rem}
+  .launch a{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 0;border-top:1px solid var(--line);text-decoration:none;font-size:.87rem}
+  .launch a:hover{color:var(--hot)}
+  .launch a span{font-family:var(--mono);font-size:.66rem;color:var(--faint)}
+
+  .cmd{padding:18px}
+  .cmd h3{font-family:var(--mono);font-size:.64rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint);font-weight:400;margin-bottom:10px}
+  .cmd pre{font-family:var(--mono);font-size:.78rem;line-height:1.85;color:var(--ink);white-space:pre-wrap;word-break:break-word}
+  .cmd pre b{color:var(--molt);font-weight:400}
+  .cmd p{margin-top:10px;color:var(--faint);font-size:.76rem;line-height:1.5}
+
+  .docs{padding:clamp(28px,4vw,44px) 0 clamp(54px,8vw,88px)}
+  .docs .head{display:flex;align-items:baseline;justify-content:space-between;gap:14px;border-top:1px solid var(--line);padding-top:14px;margin-bottom:16px}
+  .docs .head h2{font-family:var(--mono);font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);font-weight:400}
+  .docs .head span{font-family:var(--mono);font-size:.66rem;color:var(--faint)}
+  .doclist{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:10px}
+  .doclist a{display:flex;flex-direction:column;gap:4px;padding:14px 16px;border:1px solid var(--line);background:rgba(21,26,32,.7);text-decoration:none;transition:border-color .2s ease}
+  .doclist a:hover,.doclist a:focus-visible{border-color:var(--molt)}
+  .doclist code{font-family:var(--mono);font-size:.78rem;color:var(--ink)}
+  .doclist a:hover code{color:var(--hot)}
+  .doclist em{font-style:normal;color:var(--faint);font-size:.76rem}
+
+  footer{border-top:1px solid var(--line);padding:22px 0 36px;font-size:.78rem;color:var(--faint);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px 20px}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
+  @supports not (backdrop-filter:blur(6px)){.panel{background:var(--steel-2)}}
 </style>
 </head>
 <body>
-<nav><div class="wrap"><span class="logo">belentani-forge</span>
-<ul class="links"><li><a href="#features">Características</a></li>
-<li><a href="#stack">Stack</a></li><li><a href="#about">Acerca de</a></li></ul></div></nav>
+<a class="skip" href="#paquetes">Ir a los paquetes</a>
 
-<header class="hero"><div class="wrap">
-  <div class="eyebrow">Belentani-Forge</div>
-  <h1>belentani-forge</h1>
-  <p>Estándar de higiene y configuración base para repositorios del ecosistema **BELENTANI / NOIACORE / PVC-U**.</p>
-  <div class="actions">
-    <a class="btn primary" href="#features">Explorar</a>
-    <a class="btn ghost" href="#about">Saber más</a>
+<div class="top shell">
+  <span class="mark"><span class="glyph" aria-hidden="true"></span><span>Belentani Forge</span></span>
+  <nav aria-label="Principal">
+    <a href="#paquetes">Paquetes</a>
+    <a href="#docs">Documentación</a>
+    <a href="../04_plataforma/index.html">Plataforma</a>
+  </nav>
+</div>
+
+<main>
+  <header class="shell hero">
+    <p class="kicker">Monorepo · pnpm workspaces</p>
+    <h1 id="titulo">Un taller, cinco <em>piezas</em> y un solo comando.</h1>
+    <p>La aplicación web, el motor WebGL, el backend, los componentes compartidos y el cliente MCP viven aquí con sus propios <code>package.json</code>. Este repositorio se construye y se prueba; no es una vitrina.</p>
+    <ul class="stackline" aria-label="Stack del monorepo">
+      <li>Node ≥ 22</li><li>pnpm ≥ 9</li><li>Next.js 15</li><li>React 19</li><li>Three.js</li><li>FastAPI</li><li>Python ≥ 3.12</li>
+    </ul>
+  </header>
+
+  <div class="shell main-grid">
+    <section class="panel" id="paquetes" aria-labelledby="paquetes-titulo">
+      <div class="panel-head">
+        <h2 id="paquetes-titulo">Paquetes del workspace</h2>
+        <span>7 rutas</span>
+      </div>
+
+      <a class="pkg" href="apps/web/package.json">
+        <span class="name">apps/web<small>Next.js 15 · React 19</small></span>
+        <span class="what">Aplicación web del ecosistema: rutas, UI y consumo de los paquetes.</span>
+        <span class="kind">App</span>
+      </a>
+      <a class="pkg" href="packages/hypergl/package.json">
+        <span class="name">packages/hypergl<small>Three.js · R3F · GSAP</small></span>
+        <span class="what">Motor WebGL: escenas, shaders, postprocesado y utilidades de render.</span>
+        <span class="kind">Librería</span>
+      </a>
+      <a class="pkg" href="packages/backend/pyproject.toml">
+        <span class="name">packages/backend<small>FastAPI · PostgreSQL · pgvector</small></span>
+        <span class="what">API y servidor MCP del ecosistema, con capa vectorial.</span>
+        <span class="kind">Servicio</span>
+      </a>
+      <a class="pkg" href="packages/ui/package.json">
+        <span class="name">packages/ui<small>Radix UI · Tailwind</small></span>
+        <span class="what">Componentes compartidos de interfaz entre aplicaciones.</span>
+        <span class="kind">Librería</span>
+      </a>
+      <a class="pkg" href="packages/mcp-client/package.json">
+        <span class="name">packages/mcp-client<small>TypeScript</small></span>
+        <span class="what">Cliente del Model Context Protocol usado por la plataforma.</span>
+        <span class="kind">Librería</span>
+      </a>
+      <a class="pkg" href="platforma/simulador/index.html">
+        <span class="name">platforma/simulador<small>HTML autónomo</small></span>
+        <span class="what">Simulador de la plataforma, abrible sin instalar nada.</span>
+        <span class="kind">Página</span>
+      </a>
+      <a class="pkg" href="platforma/win7-recreation/index.html">
+        <span class="name">platforma/win7-recreation<small>HTML autónomo</small></span>
+        <span class="what">Recreación del escritorio Windows 7 dentro de la plataforma.</span>
+        <span class="kind">Página</span>
+      </a>
+    </section>
+
+    <aside class="side">
+      <div class="panel launch">
+        <h3>Arrancar</h3>
+        <p>El monorepo se instala una vez y se levanta por paquete.</p>
+        <a href="README.md">README del monorepo <span>leer</span></a>
+        <a href="INDEX.md">Índice de contenidos <span>INDEX.md</span></a>
+        <a href="docker-compose.yml">Stack local <span>docker</span></a>
+        <a href="apps/web/package.json">Scripts de la web <span>package</span></a>
+      </div>
+
+      <div class="panel cmd">
+        <h3>Comandos verificados</h3>
+<pre><b>pnpm install</b>
+<b>pnpm --filter</b> web dev
+<b>pnpm --filter</b> hypergl build
+<b>docker compose</b> up -d</pre>
+        <p>Los nombres de script exactos están en cada <code>package.json</code>. Si un filtro cambia, manda el paquete, no esta página.</p>
+      </div>
+
+      <div class="panel cmd">
+        <h3>Operación</h3>
+<pre>tools/auditoria_noiacore.py
+platforma/audit.mjs
+platforma/new-platform.mjs</pre>
+        <p>Auditoría del ecosistema y creación de nuevas plataformas desde la plantilla del taller.</p>
+      </div>
+    </aside>
   </div>
-  <div class="showcase"><div class="glow"></div><div class="float-stage">
-    <img class="float-img" id="pf" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxMjAwIiBoZWlnaHQ9Ijc1MCIgdmlld0JveD0iMCAwIDEyMDAgNzUwIj4KPGRlZnM+PGxpbmVhckdyYWRpZW50IGlkPSJnIiB4MT0iMCIgeTE9IjAiIHgyPSIxIiB5Mj0iMSI+CjxzdG9wIG9mZnNldD0iMCIgc3RvcC1jb2xvcj0iIzMwZDE1OCIvPjxzdG9wIG9mZnNldD0iMSIgc3RvcC1jb2xvcj0iIzBhODRmZiIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB3aWR0aD0iMTIwMCIgaGVpZ2h0PSI3NTAiIGZpbGw9InVybCgjZykiLz4KPGNpcmNsZSBjeD0iOTUwIiBjeT0iMTUwIiByPSIyMjAiIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjE0KSIvPgo8Y2lyY2xlIGN4PSIyMjAiIGN5PSI2MjAiIHI9IjI2MCIgZmlsbD0icmdiYSgyNTUsMjU1LDI1NSwuMTApIi8+Cjx0ZXh0IHg9IjYwMCIgeT0iNDEwIiBmb250LWZhbWlseT0iLWFwcGxlLXN5c3RlbSxTZWdvZSBVSSxzYW5zLXNlcmlmIiBmb250LXNpemU9IjIwMCIgZm9udC13ZWlnaHQ9IjcwMCIKIGZpbGw9InJnYmEoMjU1LDI1NSwyNTUsLjkyKSIgdGV4dC1hbmNob3I9Im1pZGRsZSI+QkY8L3RleHQ+PC9zdmc+" alt="Vista del proyecto belentani-forge" loading="eager" decoding="async" />
-  </div></div>
-</div></header>
 
-<section id="features"><div class="wrap">
-  <h2>Diseñado con precisión</h2>
-  <p class="lead">Minimalista, elegante y claro. Cada detalle al servicio del contenido.</p>
-  <div class="grid">
-    <div class="card"><h3>Rápido</h3><p>Sin dependencias pesadas. Carga instantánea y render fluido.</p></div>
-    <div class="card"><h3>Accesible</h3><p>Contraste AA, foco visible y soporte de movimiento reducido.</p></div>
-    <div class="card"><h3>Responsive</h3><p>Tipografía y espaciado fluidos de móvil a escritorio.</p></div>
-    <div class="card"><h3>Coherente</h3><p>Tokens de color y escala únicos en todo el sistema.</p></div>
-  </div>
-</div></section>
+  <section class="shell docs" id="docs" aria-labelledby="docs-titulo">
+    <div class="head">
+      <h2 id="docs-titulo">Documentación y registro</h2>
+      <span>en la raíz del repositorio</span>
+    </div>
+    <ul class="doclist">
+      <li><a href="AGENTS.md"><code>AGENTS.md</code><em>contexto para agentes</em></a></li>
+      <li><a href="CONTRIBUTING.md"><code>CONTRIBUTING.md</code><em>cómo contribuir</em></a></li>
+      <li><a href="SECURITY.md"><code>SECURITY.md</code><em>política de seguridad</em></a></li>
+      <li><a href="CODE_OF_CONDUCT.md"><code>CODE_OF_CONDUCT.md</code><em>conducta</em></a></li>
+      <li><a href="FINAL_STATUS_2026-12-11.txt"><code>FINAL_STATUS_2026-12-11.txt</code><em>estado medido</em></a></li>
+      <li><a href="PLAN_MASIVO_333_REPOS.md"><code>PLAN_MASIVO_333_REPOS.md</code><em>plan de repos</em></a></li>
+      <li><a href="BELENTANI_333_REGISTRO.tsv"><code>BELENTANI_333_REGISTRO.tsv</code><em>registro de repos</em></a></li>
+      <li><a href="AUDITORIA_PROGRAMAS_INSTALADOS.md"><code>AUDITORIA_PROGRAMAS_INSTALADOS.md</code><em>auditoría local</em></a></li>
+    </ul>
+  </section>
+</main>
 
-<section id="stack"><div class="wrap">
-  <h2>Stack</h2>
-  <ul class="chips"><li>belentani-forge</li></ul>
-</div></section>
-
-<section id="about"><div class="wrap">
-  <h2>Acerca de belentani-forge</h2>
-  <p class="lead">Parte del ecosistema Belentani. Interfaz Apple-style: clara, silenciosa, enfocada en el producto.</p>
-</div></section>
-
-<footer><div class="wrap">© 2026 belentani-forge — Belentani / NOIACORE</div></footer>
-
-<script>
-(function(){
-  var img=document.getElementById('pf');
-  var stage=document.querySelector('.float-stage');
-  function mount(){ if(img) img.classList.add('mounted'); }
-  if(img){ if(img.complete) requestAnimationFrame(mount); else img.addEventListener('load',mount,{once:true});
-    img.addEventListener('error',function(){ img.alt=''; img.style.minHeight='220px'; mount(); },{once:true}); }
-  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if(!reduce){
-    var raf=null;
-    window.addEventListener('pointermove',function(e){
-      if(raf) return; raf=requestAnimationFrame(function(){
-        var cx=(e.clientX/window.innerWidth-.5), cy=(e.clientY/window.innerHeight-.5);
-        if(stage) stage.style.transform='rotateX('+(-cy*6)+'deg) rotateY('+(cx*8)+'deg)';
-        raf=null;
-      });
-    },{passive:true});
-  }
-})();
-</script>
+<footer class="shell">
+  <span>© 2026 Pedro Marcos Santos Belentani · MIT</span>
+  <span>Belentani Forge · monorepo</span>
+</footer>
 </body>
 </html>
