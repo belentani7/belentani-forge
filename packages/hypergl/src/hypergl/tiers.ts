@@ -23,8 +23,9 @@ const ORDER: TierName[] = ['baja', 'media', 'alta'];
 
 export function nextTier(tier: TierName, dir: -1 | 1): TierName {
   const i = ORDER.indexOf(tier);
+  if (i === -1) return tier;
   const j = Math.min(ORDER.length - 1, Math.max(0, i + dir));
-  return ORDER[j];
+  return ORDER[j] ?? tier;
 }
 
 export function tierDpr(tier: TierName, integrated: boolean): number {

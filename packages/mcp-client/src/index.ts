@@ -33,9 +33,7 @@ export class MCPClient {
         version: '1.0.0',
       },
       {
-        capabilities: {
-          tools: {},
-        },
+        capabilities: {},
       }
     );
   }
@@ -50,8 +48,8 @@ export class MCPClient {
       this.transport = new StdioClientTransport({
         command: this.config.command,
         args: this.config.args || [],
-        cwd: this.config.cwd,
-        env: this.config.env,
+        cwd: this.config.cwd || process.cwd(),
+        env: this.config.env || {},
       });
     } else if (this.config.transport === 'sse') {
       if (!this.config.url) {
@@ -76,7 +74,11 @@ export class MCPClient {
   async listTools(): Promise<Array<{ name: string; description: string; inputSchema: object }>> {
     if (!this.connected) throw new Error('Not connected');
     const result = await this.client.listTools();
-    return result.tools;
+    return result.tools.map((tool) => ({
+      name: tool.name,
+      description: tool.description || '',
+      inputSchema: tool.inputSchema,
+    }));
   }
 
   async callTool(name: string, args: Record<string, unknown>): Promise<ToolResult> {

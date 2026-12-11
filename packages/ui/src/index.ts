@@ -4,7 +4,7 @@
  */
 
 export { cn } from './lib/utils';
-export { default as styles } from './styles/global.css';
+export const stylesPath = './styles/global.css';
 
 // Components
 export { Button } from './components/Button';

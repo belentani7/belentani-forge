@@ -15,6 +15,9 @@ export interface GalaxyConfig {
 export interface GalaxyUniforms {
   uTime: { value: number };
   uPixelRatio: { value: number };
+  uDistort: { value: number };
+  uVelocity: { value: number };
+  uPointer: { value: THREE.Vector2 };
 }
 
 export interface GalaxyScene {
@@ -210,7 +213,7 @@ export function createGalaxyScene(container: HTMLElement, config: GalaxyConfig):
     new THREE.ShaderMaterial({
       vertexShader: liquidVertex,
       fragmentShader: liquidFragment,
-      uniforms: uniforms as Record<string, THREE.IUniform<any>>,
+      uniforms: uniforms as unknown as Record<string, THREE.IUniform<any>>,
       transparent: true,
       depthWrite: false,
       side: THREE.DoubleSide
@@ -249,11 +252,11 @@ export function createGalaxyScene(container: HTMLElement, config: GalaxyConfig):
       renderer.setSize(w, h);
     },
     dispose() {
-      scene.traverse((obj) => {
-        if (obj.geometry) obj.geometry.dispose();
-        if (obj.material) {
+      scene.traverse((obj: THREE.Object3D) => {
+        if (obj instanceof THREE.Mesh) {
+          obj.geometry.dispose();
           const mats = Array.isArray(obj.material) ? obj.material : [obj.material];
-          mats.forEach((m) => m.dispose());
+          mats.forEach((m: THREE.Material) => m.dispose());
         }
       });
       pmrem.dispose();

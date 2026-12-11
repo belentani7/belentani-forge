@@ -3,8 +3,9 @@
  * Graceful degradation if tsparticles fails to load (common on restricted environments)
  */
 
-import { Engine } from '@tsparticles/engine';
+import type { Engine as EngineType } from '@tsparticles/engine';
 import { loadSlim } from '@tsparticles/slim';
+import type { Container } from '@tsparticles/engine';
 
 export interface ParticlesConfig {
   count: number;
@@ -19,6 +20,8 @@ export async function mountParticles(count: number): Promise<ParticlesInstance |
   if (count <= 0) return null;
 
   try {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const { Engine } = await import('@tsparticles/engine') as any;
     const engine = new Engine();
     await loadSlim(engine);
 

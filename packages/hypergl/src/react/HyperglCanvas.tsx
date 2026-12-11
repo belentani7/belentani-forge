@@ -7,20 +7,20 @@ import { useEffect, useRef, useState, useCallback } from 'react';
 import * as THREE from 'three';
 import {
   createGalaxyScene,
-  GalaxyScene,
-  GalaxyConfig,
+  type GalaxyScene,
+  type GalaxyConfig,
   createPostProcessing,
-  PostProcessing,
+  type PostProcessing,
   TIERS,
-  TierName,
+  type TierName,
   detectTier,
   tierDpr,
   nextTier,
   FrameMonitor,
   mountParticles,
-  ParticlesInstance,
+  type ParticlesInstance,
   createLiquidPointer,
-  LiquidPointer,
+  type LiquidPointer,
   introMotion,
   idleCameraDrift
 } from '../hypergl';
@@ -97,7 +97,7 @@ export function HyperglCanvas({
     }
     try {
       particlesRef.current = await mountParticles(cfg.particles);
-    } catch (err) {
+    } catch (err: unknown) {
       console.warn('[hypergl] particles failed:', err);
     }
 
@@ -137,12 +137,12 @@ export function HyperglCanvas({
 
     introMotion({ camera: scene.camera, knot: scene.knot, panel, reduced: reducedRef.current });
 
-    mountParticles(cfg.particles).then((p) => {
+    mountParticles(cfg.particles).then((p: ParticlesInstance | null) => {
       particlesRef.current = p;
       if (statusRef.current) {
         statusRef.current.textContent = `Tier ${startTier} · DPR ${dpr.toFixed(2)} · bloom ${cfg.bloom} · ${detected.renderer}`;
       }
-    }).catch((err) => {
+    }).catch((err: unknown) => {
       console.warn('[hypergl] particles failed:', err);
       if (statusRef.current) {
         statusRef.current.textContent = `Tier ${startTier} activo · ${detected.renderer}`;

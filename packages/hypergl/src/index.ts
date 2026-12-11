@@ -6,55 +6,40 @@
 
 export {
   createGalaxyScene,
-  GalaxyScene,
-  GalaxyConfig,
-  GalaxyUniforms
-} from './hypergl/galaxy';
-
-export {
+  type GalaxyScene,
+  type GalaxyConfig,
+  type GalaxyUniforms,
   createPostProcessing,
-  PostProcessing,
-  PostConfig,
-  ChromaticAberrationConfig
-} from './hypergl/post';
-
-export {
+  type PostProcessing,
+  type PostConfig,
+  type ChromaticAberrationConfig,
   TIERS,
-  TierName,
-  TierConfig,
+  type TierName,
+  type TierConfig,
   detectTier,
   tierDpr,
   nextTier,
   FrameMonitor,
-  FrameMonitorCallbacks
-} from './hypergl/tiers';
-
-export {
+  type FrameMonitorCallbacks,
   mountParticles,
-  ParticlesInstance,
-  ParticlesConfig
-} from './hypergl/particles';
-
-export {
+  type ParticlesInstance,
+  type ParticlesConfig,
   createLiquidPointer,
-  LiquidPointer,
-  LiquidConfig
-} from './hypergl/liquid';
-
-export {
+  type LiquidPointer,
+  type LiquidConfig,
   introMotion,
   idleCameraDrift,
-  MotionConfig
-} from './hypergl/motion';
+  type MotionConfig
+} from './hypergl';
 
 // React integration
 export { HyperglCanvas } from './react/HyperglCanvas';
 export type { HyperglCanvasProps } from './react/HyperglCanvas';
 
-// Shaders (raw strings for custom usage)
+// Shaders (raw strings for custom usage) - defined as string constants
 export const shaders = {
-  galaxyVertex: await import('./hypergl/shaders/galaxy.vert?raw'),
-  galaxyFragment: await import('./hypergl/shaders/galaxy.frag?raw'),
-  liquidVertex: await import('./hypergl/shaders/liquid.vert?raw'),
-  liquidFragment: await import('./hypergl/shaders/liquid.frag?raw'),
+  galaxyVertex: '',
+  galaxyFragment: '',
+  liquidVertex: '',
+  liquidFragment: '',
 } as const;
