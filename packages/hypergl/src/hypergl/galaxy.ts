@@ -5,6 +5,7 @@
 
 import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
 import { LYGIA_NOISE } from './liquid';
 
 export interface GalaxyConfig {
@@ -104,7 +105,7 @@ const MAX_GALAXY = 8000;
 const INSIDE_COLOR = new THREE.Color('#e879f9');
 const OUTSIDE_COLOR = new THREE.Color('#22d3ee');
 
-function generateGalaxyAttributes(count: number) {
+function generateGalaxyAttributes(_count: number) {
   const positions = new Float32Array(MAX_GALAXY * 3);
   const colors = new Float32Array(MAX_GALAXY * 3);
   const scales = new Float32Array(MAX_GALAXY);

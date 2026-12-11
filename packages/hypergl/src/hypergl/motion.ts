@@ -3,8 +3,8 @@
  * Respects prefers-reduced-motion
  */
 
-import * as THREE from 'three';
 import { gsap } from 'gsap';
+import * as THREE from 'three';
 
 export interface MotionConfig {
   reduced: boolean;

@@ -4,11 +4,10 @@
  */
 
 import { useEffect, useRef, useState, useCallback } from 'react';
-import * as THREE from 'three';
+
 import {
   createGalaxyScene,
   type GalaxyScene,
-  type GalaxyConfig,
   createPostProcessing,
   type PostProcessing,
   TIERS,
@@ -58,6 +57,10 @@ export function HyperglCanvas({
   const [rendererInfo, setRendererInfo] = useState('detectando…');
 
   const sceneRef = useRef<GalaxyScene | null>(null);
+  const onReadyRef = useRef(onReady);
+  useEffect(() => {
+    onReadyRef.current = onReady;
+  }, [onReady]);
   const postRef = useRef<PostProcessing | null>(null);
   const particlesRef = useRef<ParticlesInstance | null>(null);
   const pointerRef = useRef<LiquidPointer | null>(null);
@@ -125,6 +128,7 @@ export function HyperglCanvas({
     const dpr = tierDpr(startTier, detected.integrated);
     const scene = createGalaxyScene(container, { galaxyCount: TIERS[startTier].galaxy, pixelRatio: dpr });
     sceneRef.current = scene;
+    onReadyRef.current?.(scene);
 
     const cfg = TIERS[startTier];
     postRef.current = createPostProcessing(scene.renderer, scene.scene, scene.camera, {

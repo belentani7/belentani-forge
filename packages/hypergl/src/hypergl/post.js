@@ -1,5 +1,5 @@
-import * as THREE from 'three';
 import { EffectComposer, RenderPass, EffectPass, BloomEffect, ChromaticAberrationEffect, NoiseEffect, VignetteEffect } from 'postprocessing';
+import * as THREE from 'three';
 
 export function createPost(renderer, scene, camera, tierCfg) {
   if (!tierCfg.post) return null;

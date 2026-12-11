@@ -103,8 +103,8 @@ export function createLiquidPointer(
   },
   sensitivity: number
 ): LiquidPointer {
-  let pointer = new THREE.Vector2(0, 0);
-  let target = new THREE.Vector2(0, 0);
+  const pointer = new THREE.Vector2(0, 0);
+  const target = new THREE.Vector2(0, 0);
   let velocity = 0;
   let isHover = false;
 

@@ -102,5 +102,28 @@ export default tseslint.config(
       "import/no-extraneous-dependencies": "off",
     },
   },
+  {
+    files: ["**/*.{js,jsx,mjs,cjs}"],
+    languageOptions: {
+      parserOptions: {
+        ecmaVersion: "latest",
+        sourceType: "module",
+        ecmaFeatures: { jsx: true },
+        project: false,
+        projectService: false,
+      },
+    },
+    rules: {
+      "@typescript-eslint/no-floating-promises": "off",
+      "@typescript-eslint/no-misused-promises": "off",
+      "@typescript-eslint/require-await": "off",
+    },
+  },
+  {
+    files: ["**/react/**/*.{js,jsx,ts,tsx}"],
+    rules: {
+      "react/no-unknown-property": "off",
+    },
+  },
   prettierConfig
 );

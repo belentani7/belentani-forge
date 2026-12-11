@@ -3,8 +3,8 @@
  * Only enabled on 'media' and 'alta' tiers. Disabled on 'baja' for UHD 620.
  */
 
-import * as THREE from 'three';
 import { EffectComposer, RenderPass, EffectPass, BloomEffect, ChromaticAberrationEffect, NoiseEffect, VignetteEffect } from 'postprocessing';
+import * as THREE from 'three';
 
 export interface PostConfig {
   enabled: boolean;

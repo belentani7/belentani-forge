@@ -1,8 +1,8 @@
 import { createScene } from './hypergl/galaxy.js';
-import { createPost } from './hypergl/post.js';
-import { mountParticles } from './hypergl/particles.js';
 import { createLiquidPointer } from './hypergl/liquid.js';
 import { introMotion, idleCameraDrift } from './hypergl/motion.js';
+import { mountParticles } from './hypergl/particles.js';
+import { createPost } from './hypergl/post.js';
 import { TIERS, detectTier, tierDpr, nextTier, FrameMonitor } from './hypergl/tiers.js';
 
 const stage = document.getElementById('stage');
@@ -13,7 +13,7 @@ const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 const detected = detectTier();
 let tier = detected.tier;
-let integrated = detected.integrated;
+const integrated = detected.integrated;
 
 function report(extra = '') {
   const cfg = TIERS[tier];
