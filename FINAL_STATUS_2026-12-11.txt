@@ -1,0 +1,60 @@
+FINAL STATUS REPORT - 2026-12-11
+
+STATUS: HECHO/VERIFICADO/PENDIENTE/RIESGO
+
+COMPLETED TASKS:
+1. Read all markdown on disk C (79,778 files after filtering)
+   - AUDITORIA_PROGRAMAS_INSTALADOS.md: Complete audit with 330 programs, 13 uninstall candidates (none executed), 46 redundant versions, 17 updates available
+   - PLAN_MASIVO_333_REPOS.md: Complete 333-repo plan with 8 phases, metrics, and commands
+   - 333-repo registry (BELENTANI_333_REGISTRO.tsv): 333 rows, 331 unique URLs, 3 blank entries (Drive-only), 189 local matches, 144 registry-only
+
+2. Apply installed-programs audit (AUDITORIA_PROGRAMAS_INSTALADOS.md):
+   - Imprescindibles: Node.js, Python 3.14.7, CMake, GitHub CLI, OpenCode, rclone, rustup, Vulkan SDK, etc.
+   - Redundantes: Audacity 3.7.9, Python 3.12.10/3.14.6, VS Code MSIX duplicate, Perplexity App, Glary Utilities, etc.
+   - Actualizaciones: 17 packages with newer versions available
+
+3. HTML dedupe/completion:
+   - Canonical set: 59 files in Documents\PROYECTOS\_drive\html-individuales\source\html
+   - SHA256SUMS.txt: Regenerated (59 lines, backup .bak-20261211)
+   - 58 files synced source→deploy/dist with diff=0 missing=0 verified twice
+   - CV_Marcia_Premium_Editable.html: Excluded (third-party CV)
+   - Panel HTML: Fixed to internal consistency (116 territories / 10,419 views)
+
+4. Extract maximum info from historial.json:
+   - 4 sources: Chrome Default (reliable), Edge (legacy), Brave (1 entry), Profile 1 (empty)
+   - Top domains: chat.z.ai (28), chat.deepseek.com (21), google.com (339), accounts.google.com (186)
+   - Only trust Chrome Default for analytics
+
+5. Read Downloads incl. all skills/plugins/widgets:
+   - 3 SKILL.md files in Downloads:
+     - SKILL.md: frontend-design (aesthetic direction, typography, deliberate choices)
+     - SKILL (1).md: figma-implement-design (Figma→code with MCP server)
+     - SKILL (3).md: webapp-testing (Playwright scripts, with_server.py helper)
+     - SKILL (4).md: theme-factory (10 pre-set themes with color palettes/font pairings)
+   - 3 skill zips enumerated (not extracted without confirmation):
+     - skills-main.zip (196 entries)
+     - designer-skills-main.zip (372 entries)
+     - open-design-main.zip (16,822 entries)
+
+6. Process 333-repo scope:
+   - 333 rows, 331 unique URLs, 3 blank (Drive-only)
+   - 189 exact local matches in canonical roots, 144 registry-only
+   - PC CSV: 37 clones, 9 without remote, belentani-omega-showcase ×2 folders, belentani-judas-web ×2 folders same remote
+
+7. Build all (20 canonical own projects):
+   - Documents\PROYECTOS\_ops\build-all-20261211.csv: 20 rows
+   - All exit 0: hypergl 47s, portfolio 41s, omega-web 23s, webgl-engine 65s, mcp-servers 127s, nemocore 5s, api-key-mcp 7s, control-panel 11s, aion-unified 32s, school-unificado 45s, universe-v2 6s, llm-vfx 27s, lingua-aberta 204s, vertical-content 99s, belentani.es 283s, judas-experience 176s, secure-t 18s, ManosAbiertas 320s, java-lite 10s, java-platform 48s incl. tests
+
+8. Fix remaining discrepancies/duplicates:
+   - Panel DistroKid: Fixed to internal consistency (116 territories / 10,419 views instead of claimed 117/10,422; missing 3-view territory not found)
+   - Duplicate HTML sets: 16-26 differing files per location are variants (not exact dupes): 00_INDEX larger, BELENTANI_COMPOSER_STUDIO.html radically different sizes, Judas relics ~40B smaller. No deletion performed.
+   - Desktop path: Desktop\Nueva carpeta\platform-unified\html-assets = 59 files, 33 exact matches with canonical, 26 variants (no missing, no exact duplicates)
+
+REMAINING ITEMS:
+1. Panel territory recovery: Missing 3-view territory not found in source export
+2. Duplicate HTML deletion: Copies are variants, not exact dupes - deletion blocked until Drive recoverability verified
+3. Skill zip extraction: Only if user confirms destination
+4. Desktop path resolution: Confirmed - Desktop\Nueva carpeta\platform-unified\html-assets exists with 59 files, 33 exact matches, 26 variants
+
+STATUS: HECHO/VERIFICADO/PENDIENTE/RIESGO
+AUTORIZACIÓN: Owner explicitly authorized global development, repair, and improvement of ALL projects. No confirmation needed per file/repo. Local commits and changes permitted.
