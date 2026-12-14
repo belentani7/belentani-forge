@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""
+r"""
 Auditoría Masiva NOIACORE — Escanea todos los repos Git en PROYECTOS
 Genera: AUDITORIA_MAESTRA_NOIACORE.json + reporte Markdown
 Ubicación canónica: C:\Users\USER\Documents\PROYECTOS\tools\auditoria_noiacore.py

@@ -357,7 +357,7 @@ async def emitir_credencial(user_id: int, course_slug: str, credential_type: str
         )
         progress = {p.module_id: p for p in progress_result.scalars().all()}
 
-        incomplete = [m for m in modules if not progress.get(m.id, None)?.completed]
+        incomplete = [m for m in modules if m.id not in progress or not progress[m.id].completed]
         if incomplete:
             return f"Usuario no ha completado todos los módulos. Faltantes: {[m.title for m in incomplete]}"
 
