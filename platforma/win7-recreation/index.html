@@ -813,9 +813,9 @@ function stickyNotesHTML(){
       <button style="border:none;background:none;cursor:pointer;font-size:14px" title="Eliminar">???</button>
       <button style="border:none;background:none;cursor:pointer;font-size:14px" title="Color">??</button>
       <div style="flex:1"></div>
-      <span style="font-size:11px;color:#666">Notas r·pidas</span>
+      <span style="font-size:11px;color:#666">Notas r√°pidas</span>
     </div>
-    <div contenteditable="true" style="flex:1;padding:8px;font-family:'Segoe UI',sans-serif;font-size:13px;outline:none;overflow:auto;background:#fffde7" id="sticky-content">Escriba su nota aquÌ...</div>
+    <div contenteditable="true" style="flex:1;padding:8px;font-family:'Segoe UI',sans-serif;font-size:13px;outline:none;overflow:auto;background:#fffde7" id="sticky-content">Escriba su nota aqu√≠...</div>
   </div>`;
 }
 
@@ -873,31 +873,31 @@ function diskCleanupHTML(){
 function systemInfoHTML(){
   return `<div style="display:flex;flex-direction:column;height:100%;background:#f0f0f0">
     <div style="height:32px;background:#f0f0f0;border-bottom:1px solid #ccc;display:flex;align-items:center;padding:0 8px">
-      <span style="font-size:12px;font-weight:bold">InformaciÛn del sistema</span>
+      <span style="font-size:12px;font-weight:bold">Informaci√≥n del sistema</span>
     </div>
     <div style="flex:1;padding:12px;overflow-y:auto;font-size:12px">
       <div style="display:flex;gap:16px;margin-bottom:16px">
         <div style="font-size:48px">??</div>
         <div>
           <div style="font-weight:bold;font-size:14px;margin-bottom:4px">Windows 7 Ultimate</div>
-          <div style="color:#666">Copyright © 2009 Microsoft Corporation. Reservados todos los derechos.</div>
+          <div style="color:#666">Copyright ¬© 2009 Microsoft Corporation. Reservados todos los derechos.</div>
           <div style="margin-top:8px">Service Pack 1</div>
         </div>
       </div>
       <table style="width:100%;border-collapse:collapse">
         <tr><td style="padding:4px 0;font-weight:bold;width:200px">Fabricante:</td><td style="padding:4px 0">HP</td></tr>
         <tr><td style="padding:4px 0;font-weight:bold">Modelo:</td><td style="padding:4px 0">HP EliteBook 850 G6</td></tr>
-        <tr><td style="padding:4px 0;font-weight:bold">Procesador:</td><td style="padding:4px 0">Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz, 4 n˙cleos</td></tr>
+        <tr><td style="padding:4px 0;font-weight:bold">Procesador:</td><td style="padding:4px 0">Intel(R) Core(TM) i7-8665U CPU @ 1.90GHz, 4 n√∫cleos</td></tr>
         <tr><td style="padding:4px 0;font-weight:bold">Memoria instalada (RAM):</td><td style="padding:4px 0">16.0 GB</td></tr>
         <tr><td style="padding:4px 0;font-weight:bold">Tipo de sistema:</td><td style="padding:4px 0">Sistema operativo de 64 bits</td></tr>
         <tr><td style="padding:4px 0;font-weight:bold">Nombre del equipo:</td><td style="padding:4px 0">USUARIO-PC</td></tr>
         <tr><td style="padding:4px 0;font-weight:bold">Grupo de trabajo:</td><td style="padding:4px 0">WORKGROUP</td></tr>
-        <tr><td style="padding:4px 0;font-weight:bold">ActivaciÛn de Windows:</td><td style="padding:4px 0;color:#080">Windows est· activado</td></tr>
+        <tr><td style="padding:4px 0;font-weight:bold">Activaci√≥n de Windows:</td><td style="padding:4px 0;color:#080">Windows est√° activado</td></tr>
       </table>
       <div style="margin-top:16px;padding:8px;background:#fff;border:1px solid #ccc;border-radius:4px">
         <div style="font-weight:bold;margin-bottom:4px">Rendimiento de Windows:</div>
-        <div style="font-size:11px">Õndice de experiencia de Windows: <b>7.4</b></div>
-        <div style="font-size:11px;margin-top:4px">Procesador: 7.4 | Memoria (RAM): 7.5 | Gr·ficos: 6.5 | Gr·ficos de juegos: 6.5 | Disco duro: 7.9</div>
+        <div style="font-size:11px">√çndice de experiencia de Windows: <b>7.4</b></div>
+        <div style="font-size:11px;margin-top:4px">Procesador: 7.4 | Memoria (RAM): 7.5 | Gr√°ficos: 6.5 | Gr√°ficos de juegos: 6.5 | Disco duro: 7.9</div>
       </div>
     </div>
   </div>`;
@@ -908,10 +908,10 @@ const _la2 = launchApp;
 launchApp = function(app){
   const more = {
     snipping: {title:'Herramienta de recorte',icon:'??',w:400,h:300,content:snippingToolHTML(),app:'snipping'},
-    sticky: {title:'Notas r·pidas',icon:'??',w:250,h:300,content:stickyNotesHTML(),app:'sticky'},
+    sticky: {title:'Notas r√°pidas',icon:'??',w:250,h:300,content:stickyNotesHTML(),app:'sticky'},
     charmap: {title:'Mapa de caracteres',icon:'??',w:500,h:400,content:charMapHTML(),app:'charmap'},
     cleanmgr: {title:'Liberador de espacio en disco',icon:'??',w:450,h:350,content:diskCleanupHTML(),app:'cleanmgr'},
-    sysinfo: {title:'InformaciÛn del sistema',icon:'??',w:500,h:400,content:systemInfoHTML(),app:'sysinfo'},
+    sysinfo: {title:'Informaci√≥n del sistema',icon:'??',w:500,h:400,content:systemInfoHTML(),app:'sysinfo'},
   };
   if(more[app]){const a=more[app];const win=createWindow(a);initApp(win,a.app);return}
   _la2(app);
@@ -924,10 +924,10 @@ const _di2 = initDesktop;
   const desktop = document.getElementById('desktop');
   const newIcons = [
     {id:'snipping',label:'Herramienta de recorte',icon:'??',x:290,y:200},
-    {id:'sticky',label:'Notas r·pidas',icon:'??',x:290,y:290},
+    {id:'sticky',label:'Notas r√°pidas',icon:'??',x:290,y:290},
     {id:'charmap',label:'Mapa de caracteres',icon:'??',x:380,y:20},
     {id:'cleanmgr',label:'Liberador de espacio',icon:'??',x:380,y:110},
-    {id:'sysinfo',label:'InformaciÛn del sistema',icon:'??',x:380,y:200},
+    {id:'sysinfo',label:'Informaci√≥n del sistema',icon:'??',x:380,y:200},
   ];
   newIcons.forEach(ic=>{
     const el=document.createElement('div');
@@ -947,10 +947,10 @@ const _di2 = initDesktop;
   const smLeft = document.getElementById('sm-left');
   const newItems = [
     {app:'snipping',icon:'??',label:'Herramienta de recorte'},
-    {app:'sticky',icon:'??',label:'Notas r·pidas'},
+    {app:'sticky',icon:'??',label:'Notas r√°pidas'},
     {app:'charmap',icon:'??',label:'Mapa de caracteres'},
     {app:'cleanmgr',icon:'??',label:'Liberador de espacio en disco'},
-    {app:'sysinfo',icon:'??',label:'InformaciÛn del sistema'},
+    {app:'sysinfo',icon:'??',label:'Informaci√≥n del sistema'},
   ];
   // Insert before "Todos los programas"
   const section = smLeft.querySelector('.sm-section:last-of-type');
@@ -994,7 +994,7 @@ console.log('Total programs: 15+');
 console.log('Desktop icons: 14');
 console.log('Gadgets: 3');
 /* ===== EXTENDED PROGRAMS LIBRARY ===== */
-function notepad2HTML(){ return <div style='padding:20px;text-align:center'><h2>notepad2</h2><p>Programa notepad2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function notepad2HTML(){ return <div style='padding:20px;text-align:center'><h2>notepad2</h2><p>Programa notepad2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1016,7 +1016,7 @@ function notepad2HTML(){ return <div style='padding:20px;text-align:center'><h2>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function wordpad2HTML(){ return <div style='padding:20px;text-align:center'><h2>wordpad2</h2><p>Programa wordpad2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function wordpad2HTML(){ return <div style='padding:20px;text-align:center'><h2>wordpad2</h2><p>Programa wordpad2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1038,7 +1038,7 @@ function wordpad2HTML(){ return <div style='padding:20px;text-align:center'><h2>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function paint2HTML(){ return <div style='padding:20px;text-align:center'><h2>paint2</h2><p>Programa paint2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function paint2HTML(){ return <div style='padding:20px;text-align:center'><h2>paint2</h2><p>Programa paint2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1060,7 +1060,7 @@ function paint2HTML(){ return <div style='padding:20px;text-align:center'><h2>pa
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function calc2HTML(){ return <div style='padding:20px;text-align:center'><h2>calc2</h2><p>Programa calc2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function calc2HTML(){ return <div style='padding:20px;text-align:center'><h2>calc2</h2><p>Programa calc2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1082,7 +1082,7 @@ function calc2HTML(){ return <div style='padding:20px;text-align:center'><h2>cal
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function explorer2HTML(){ return <div style='padding:20px;text-align:center'><h2>explorer2</h2><p>Programa explorer2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function explorer2HTML(){ return <div style='padding:20px;text-align:center'><h2>explorer2</h2><p>Programa explorer2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1104,7 +1104,7 @@ function explorer2HTML(){ return <div style='padding:20px;text-align:center'><h2
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function cmd2HTML(){ return <div style='padding:20px;text-align:center'><h2>cmd2</h2><p>Programa cmd2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function cmd2HTML(){ return <div style='padding:20px;text-align:center'><h2>cmd2</h2><p>Programa cmd2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1126,7 +1126,7 @@ function cmd2HTML(){ return <div style='padding:20px;text-align:center'><h2>cmd2
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function ie2HTML(){ return <div style='padding:20px;text-align:center'><h2>ie2</h2><p>Programa ie2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function ie2HTML(){ return <div style='padding:20px;text-align:center'><h2>ie2</h2><p>Programa ie2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1148,7 +1148,7 @@ function ie2HTML(){ return <div style='padding:20px;text-align:center'><h2>ie2</
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function mediaHTML(){ return <div style='padding:20px;text-align:center'><h2>media</h2><p>Programa media - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function mediaHTML(){ return <div style='padding:20px;text-align:center'><h2>media</h2><p>Programa media - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1170,7 +1170,7 @@ function mediaHTML(){ return <div style='padding:20px;text-align:center'><h2>med
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function solitaire2HTML(){ return <div style='padding:20px;text-align:center'><h2>solitaire2</h2><p>Programa solitaire2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function solitaire2HTML(){ return <div style='padding:20px;text-align:center'><h2>solitaire2</h2><p>Programa solitaire2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1192,7 +1192,7 @@ function solitaire2HTML(){ return <div style='padding:20px;text-align:center'><h
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function minesweeper2HTML(){ return <div style='padding:20px;text-align:center'><h2>minesweeper2</h2><p>Programa minesweeper2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function minesweeper2HTML(){ return <div style='padding:20px;text-align:center'><h2>minesweeper2</h2><p>Programa minesweeper2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1214,7 +1214,7 @@ function minesweeper2HTML(){ return <div style='padding:20px;text-align:center'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function snipping2HTML(){ return <div style='padding:20px;text-align:center'><h2>snipping2</h2><p>Programa snipping2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function snipping2HTML(){ return <div style='padding:20px;text-align:center'><h2>snipping2</h2><p>Programa snipping2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1236,7 +1236,7 @@ function snipping2HTML(){ return <div style='padding:20px;text-align:center'><h2
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function sticky2HTML(){ return <div style='padding:20px;text-align:center'><h2>sticky2</h2><p>Programa sticky2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function sticky2HTML(){ return <div style='padding:20px;text-align:center'><h2>sticky2</h2><p>Programa sticky2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1258,7 +1258,7 @@ function sticky2HTML(){ return <div style='padding:20px;text-align:center'><h2>s
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function charmap2HTML(){ return <div style='padding:20px;text-align:center'><h2>charmap2</h2><p>Programa charmap2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function charmap2HTML(){ return <div style='padding:20px;text-align:center'><h2>charmap2</h2><p>Programa charmap2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1280,7 +1280,7 @@ function charmap2HTML(){ return <div style='padding:20px;text-align:center'><h2>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function cleanmgr2HTML(){ return <div style='padding:20px;text-align:center'><h2>cleanmgr2</h2><p>Programa cleanmgr2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function cleanmgr2HTML(){ return <div style='padding:20px;text-align:center'><h2>cleanmgr2</h2><p>Programa cleanmgr2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1302,7 +1302,7 @@ function cleanmgr2HTML(){ return <div style='padding:20px;text-align:center'><h2
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function sysinfo2HTML(){ return <div style='padding:20px;text-align:center'><h2>sysinfo2</h2><p>Programa sysinfo2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function sysinfo2HTML(){ return <div style='padding:20px;text-align:center'><h2>sysinfo2</h2><p>Programa sysinfo2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1324,7 +1324,7 @@ function sysinfo2HTML(){ return <div style='padding:20px;text-align:center'><h2>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function taskmgr2HTML(){ return <div style='padding:20px;text-align:center'><h2>taskmgr2</h2><p>Programa taskmgr2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function taskmgr2HTML(){ return <div style='padding:20px;text-align:center'><h2>taskmgr2</h2><p>Programa taskmgr2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1346,7 +1346,7 @@ function taskmgr2HTML(){ return <div style='padding:20px;text-align:center'><h2>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function control2HTML(){ return <div style='padding:20px;text-align:center'><h2>control2</h2><p>Programa control2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function control2HTML(){ return <div style='padding:20px;text-align:center'><h2>control2</h2><p>Programa control2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
@@ -1368,7 +1368,7 @@ function control2HTML(){ return <div style='padding:20px;text-align:center'><h2>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 19</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 20</div>
 </div></div>; }
-function wmp2HTML(){ return <div style='padding:20px;text-align:center'><h2>wmp2</h2><p>Programa wmp2 - ImplementaciÛn completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
+function wmp2HTML(){ return <div style='padding:20px;text-align:center'><h2>wmp2</h2><p>Programa wmp2 - Implementaci√≥n completa de Windows 7</p><div style='margin-top:20px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px'>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 1</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 2</div>
 <div style='padding:10px;border:1px solid #ccc;border-radius:4px;background:#f9f9f9'>Elemento 3</div>
