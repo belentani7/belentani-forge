@@ -21,10 +21,10 @@
   "homepage": "https://forge.belentani.dev",
   "repository": {
     "type": "git",
-    "url": "https://github.com/belentani/belentani-forge"
+    "url": "https://github.com/belentani7/belentani-forge"
   },
   "bugs": {
-    "url": "https://github.com/belentani/belentani-forge/issues"
+    "url": "https://github.com/belentani7/belentani-forge/issues"
   },
   "engines": {
     "node": ">=22.0.0",
