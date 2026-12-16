@@ -2,7 +2,7 @@
   "name": "belentani-forge",
   "version": "2.0.0",
   "private": true,
-  "description": "BELENTANI FORGE — Monorepo: WebGL engine (hypergl), Backend API (FastAPI), UI components, Web app, MCP client. Production-ready with full CI/CD, testing, and quality gates.",
+  "description": "BELENTANI FORGE \u2014 Monorepo: WebGL engine (hypergl), Backend API (FastAPI), UI components, Web app, MCP client. Production-ready with full CI/CD, testing, and quality gates.",
   "author": "Pedro Marcos Santos Belentani (BELENTANI)",
   "license": "MIT",
   "keywords": [
@@ -59,7 +59,8 @@
     "prepare": "husky install",
     "precommit": "lint-staged",
     "release": "changeset publish",
-    "version": "changeset version"
+    "version": "changeset version",
+    "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
   },
   "devDependencies": {
     "@changesets/cli": "^2.27.0",

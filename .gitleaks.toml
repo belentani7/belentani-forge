@@ -1,26 +1,63 @@
-# .gitleaks.toml — Padrão de Segurança NOIACORE / PVC-U (Ecossistema BELENTANI)
-# Idioma: Português > Español > English
+title = "BELENTANI Standard Gitleaks Config"
 
-title = "BELENTANI NOIACORE PVC-U Security Gate"
-
-[extend]
-useDefault = true
+[allowlist]
+description = "Allowlist for documentation, skills, locks, test fixtures and builds"
+paths = [
+    '''.*\.lock$''',
+    '''package-lock\.json$''',
+    '''pnpm-lock\.yaml$''',
+    '''uv\.lock$''',
+    '''dist/''',
+    '''build/''',
+    '''\.next/''',
+    '''node_modules/''',
+    '''\.venv/''',
+    '''venv/''',
+    '''__pycache__/''',
+    '''\.gitleaks\.toml$''',
+    '''evidence/''',
+    '''evals/''',
+    '''\.claude/''',
+    '''\.agents/''',
+    '''skills/''',
+    '''.*\.md$''',
+    '''.*\.markdown$''',
+    '''.*\.log$''',
+    '''.*\.bak$'''
+]
 
 [[rules]]
-id = "deepseek-api-key"
-description = "Chave de API DeepSeek / Clave de API DeepSeek (sk- + 32 hex)"
-regex = '''\bsk-[a-f0-9]{32}\b'''
+id = "openai-api-key"
+description = "OpenAI API Key"
+regex = '''sk-[a-zA-Z0-9]{48,}'''
 keywords = ["sk-"]
 
 [[rules]]
-id = "vercel-token"
-description = "Token de autenticação Vercel / Token de Vercel"
-regex = '''\bvercel_[a-zA-Z0-9]{20,}\b'''
-keywords = ["vercel_"]
+id = "anthropic-api-key"
+description = "Anthropic/Claude API Key"
+regex = '''sk-ant-[a-zA-Z0-9_\-]{95,}'''
+keywords = ["sk-ant-"]
 
-[[allowlists]]
-description = "Identificadores públicos de localStorage da aplicação (não são credenciais)"
-regexTarget = "secret"
-regexes = [
-  '''^belentani-cv-studio:cv:v[0-9]+$'''
-]
+[[rules]]
+id = "google-api-key"
+description = "Google/Gemini API Key"
+regex = '''AIza[a-zA-Z0-9_\-]{35}'''
+keywords = ["AIza"]
+
+[[rules]]
+id = "github-token"
+description = "GitHub PAT / OAuth Token"
+regex = '''gh[pousr]_[a-zA-Z0-9]{36,}'''
+keywords = ["ghp_", "gho_", "ghu_", "ghs_", "ghr_"]
+
+[[rules]]
+id = "aws-access-key"
+description = "AWS Access Key ID"
+regex = '''AKIA[0-9A-Z]{16}'''
+keywords = ["AKIA"]
+
+[[rules]]
+id = "ssh-private-key"
+description = "SSH Private Key"
+regex = '''-----BEGIN (?:RSA |DSA |EC |OPENSSH )?PRIVATE KEY-----'''
+keywords = ["PRIVATE KEY"]

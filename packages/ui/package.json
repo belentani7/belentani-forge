@@ -1,7 +1,7 @@
 {
   "name": "@belentani/ui",
   "version": "2.0.0",
-  "description": "BELENTANI UI — Shared React components, design tokens, hooks. Radix UI primitives with Tailwind CSS, built for accessibility and design consistency.",
+  "description": "BELENTANI UI \u2014 Shared React components, design tokens, hooks. Radix UI primitives with Tailwind CSS, built for accessibility and design consistency.",
   "author": "Pedro Marcos Santos Belentani (BELENTANI)",
   "license": "MIT",
   "keywords": [
@@ -47,7 +47,8 @@
     "test:coverage": "vitest run --coverage",
     "test:ui": "vitest --ui",
     "typecheck": "tsc --noEmit",
-    "docs": "typedoc --out docs/api src"
+    "docs": "typedoc --out docs/api src",
+    "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
   },
   "peerDependencies": {
     "react": ">=18",

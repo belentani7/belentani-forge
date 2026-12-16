@@ -1,7 +1,7 @@
 {
   "name": "@belentani/hypergl",
   "version": "2.0.0",
-  "description": "BELENTANI HYPERGL — Production WebGL engine: Three.js, InstancedMesh, ShaderMaterial, adaptive quality for Intel UHD 620. React Three Fiber + Drei + GSAP + Postprocessing + LYGIA shaders.",
+  "description": "BELENTANI HYPERGL \u2014 Production WebGL engine: Three.js, InstancedMesh, ShaderMaterial, adaptive quality for Intel UHD 620. React Three Fiber + Drei + GSAP + Postprocessing + LYGIA shaders.",
   "author": "Pedro Marcos Santos Belentani (BELENTANI)",
   "license": "MIT",
   "keywords": [
@@ -60,7 +60,8 @@
     "test:ui": "vitest --ui",
     "test:e2e": "playwright test",
     "typecheck": "tsc --noEmit",
-    "docs": "typedoc --out docs/api src"
+    "docs": "typedoc --out docs/api src",
+    "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
   },
   "peerDependencies": {
     "react": ">=18",

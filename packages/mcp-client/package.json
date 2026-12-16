@@ -1,7 +1,7 @@
 {
   "name": "@belentani/mcp-client",
   "version": "2.0.0",
-  "description": "BELENTANI MCP Client — TypeScript client for MCP (Model Context Protocol) servers. Full implementation with transport abstraction, session management, and type-safe tool/call handling.",
+  "description": "BELENTANI MCP Client \u2014 TypeScript client for MCP (Model Context Protocol) servers. Full implementation with transport abstraction, session management, and type-safe tool/call handling.",
   "author": "Pedro Marcos Santos Belentani (BELENTANI)",
   "license": "MIT",
   "keywords": [
@@ -48,7 +48,8 @@
     "test:coverage": "vitest run --coverage",
     "test:ui": "vitest --ui",
     "typecheck": "tsc --noEmit",
-    "docs": "typedoc --out docs/api src"
+    "docs": "typedoc --out docs/api src",
+    "max:dev": "node -e \"console.log('Belentani MAX+: Tutor IA, Voz y Terminal Win activos.\")\""
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.5.0",
