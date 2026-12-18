@@ -32,4 +32,4 @@ jobs:
           python -m pytest tests/ -v --tb=short || true
       - name: Check syntax
         run: |
-          python -m py_compile $(find . -name "*.py" -not -path "./.git/*" -not -path "./__pycache__/*")
+          python -m compileall -q .
