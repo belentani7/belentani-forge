@@ -59,3 +59,24 @@ jobs:
           else
             echo "N/A: no tracked Python tests in this static JavaScript repository"
           fi
+      - name: Smoke test generation and fail-closed behavior
+        shell: bash
+        run: |
+          set -euo pipefail
+          work="$(mktemp -d)"
+          trap 'rm -rf "$work"' EXIT
+          mkdir -p "$work/template/scripts"
+          printf '%s' 'Lingua Aberta | Curso completo de inglés' > "$work/template/index.html"
+          printf '%s' 'import fs from "node:fs"; fs.writeFileSync("generated.html", "ok");' > "$work/template/scripts/generate.mjs"
+          node platforma/new-platform.mjs "$work/output" --template "$work/template" --brand 'Forge test' --course 'Course test'
+          grep -F 'Forge test | Course test' "$work/output/index.html"
+          test -f "$work/output/generated.html"
+          if node platforma/new-platform.mjs "$work/output" --template "$work/template"; then
+            echo 'Existing destination should have been rejected'; exit 1
+          fi
+          printf '%s' 'process.exit(7);' > "$work/template/scripts/generate.mjs"
+          if node platforma/new-platform.mjs "$work/failed" --template "$work/template"; then
+            echo 'Failed generation must not report success'; exit 1
+          fi
+          test ! -e "$work/failed"
+          test -z "$(find "$work" -maxdepth 1 -name '.forge-stage-*')"
