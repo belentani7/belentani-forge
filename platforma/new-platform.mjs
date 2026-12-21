@@ -1,62 +1,53 @@
-/**
- * Kit de plataforma BELENTANI — crea una plataforma completa a partir del
- * template de referencia (lingua-aberta/platforma-ingles).
- *
- * Uso:
- *   node platforma/new-platform.mjs <directorio-destino> --brand "Nombre" --course "Curso"
- *
- * Copia el sitio, sustituye la marca y regenera el curso con el generador.
- */
+/** BELENTANI platform kit. Run with an existing reviewed template directory. */
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { execFileSync } from 'node:child_process';
-
-const __dirname = path.dirname(fileURLToPath(import.meta.url));
-const template = path.resolve(__dirname, '..', '..', '02_educacion', 'lingua-aberta', 'platforma-ingles');
-
-const args = process.argv.slice(2);
-const target = args[0];
-if (!target) {
-  console.error('Falta el directorio destino. Ej: node platforma/new-platform.mjs ./mi-plataforma --brand "Mi Marca"');
-  process.exit(2);
+const here = path.dirname(fileURLToPath(import.meta.url));
+const [destination, ...options] = process.argv.slice(2);
+function option(name, fallback) {
+  const i = options.indexOf(name);
+  if (i < 0) return fallback;
+  if (!options[i + 1] || options[i + 1].startsWith('--')) throw new Error(`Missing value: ${name}`);
+  return options[i + 1];
 }
-const getArg = (name, fallback) => {
-  const i = args.indexOf(name);
-  return i >= 0 && args[i + 1] ? args[i + 1] : fallback;
-};
-const brand = getArg('--brand', 'Mi Plataforma');
-const course = getArg('--course', 'Curso completo');
-
-if (!fs.existsSync(template)) {
-  console.error('No encuentro el template en', template);
-  process.exit(2);
+function inside(parent, child) {
+  const relative = path.relative(parent, child);
+  return relative === '' || (!relative.startsWith('..' + path.sep) && relative !== '..' && !path.isAbsolute(relative));
 }
-
-fs.cpSync(template, target, { recursive: true, filter: (src) => !src.includes('node_modules') });
-
-function walk(dir) {
-  for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    const p = path.join(dir, e.name);
-    if (e.isDirectory()) walk(p);
-    else {
-      const ext = path.extname(p);
-      if (['.html', '.json', '.js', '.css', '.svg', '.md'].includes(ext)) {
-        let s = fs.readFileSync(p, 'utf8');
-        s = s.replaceAll('Lingua Aberta', brand).replaceAll('Curso completo de inglés', course);
-        fs.writeFileSync(p, s, 'utf8');
+let staging;
+try {
+  if (!destination || destination.startsWith('--')) throw new Error('Usage: node platforma/new-platform.mjs <destination> --template <directory> --brand <name> --course <name>');
+  const template = fs.realpathSync(option('--template', process.env.BELENTANI_PLATFORM_TEMPLATE || path.resolve(here, '..', '..', '02_educacion', 'lingua-aberta', 'platforma-ingles')));
+  const target = path.resolve(destination);
+  const parent = fs.realpathSync(path.dirname(target));
+  const resolvedTarget = path.join(parent, path.basename(target));
+  if (inside(template, resolvedTarget) || inside(resolvedTarget, template)) throw new Error('Template and destination must not overlap');
+  if (fs.existsSync(resolvedTarget)) throw new Error('Destination already exists; refusing to overwrite');
+  if (!fs.statSync(path.join(template, 'scripts', 'generate.mjs')).isFile()) throw new Error('Template generator missing');
+  const brand = option('--brand', 'Mi Plataforma');
+  const course = option('--course', 'Curso completo');
+  staging = fs.mkdtempSync(path.join(parent, '.forge-stage-'));
+  const blocked = new Set(['.git', 'node_modules', '.env']);
+  fs.cpSync(template, staging, { recursive: true, filter: source => !blocked.has(path.basename(source)) && !path.basename(source).startsWith('.env.') && !fs.lstatSync(source).isSymbolicLink() });
+  function walk(dir) {
+    for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
+      const p = path.join(dir, e.name);
+      if (e.isDirectory()) walk(p);
+      else if (e.isFile() && ['.html', '.json', '.js', '.css', '.svg', '.md'].includes(path.extname(p))) {
+        fs.writeFileSync(p, fs.readFileSync(p, 'utf8').replaceAll('Lingua Aberta', () => brand).replaceAll('Curso completo de inglés', () => course), 'utf8');
       }
     }
   }
+  walk(staging);
+  execFileSync(process.execPath, ['scripts/generate.mjs'], { cwd: staging, stdio: 'inherit' });
+  if (fs.existsSync(resolvedTarget)) throw new Error('Destination appeared during generation; refusing to overwrite');
+  fs.renameSync(staging, resolvedTarget);
+  staging = undefined;
+  console.log(`Plataforma creada en ${resolvedTarget}`);
+} catch (error) {
+  console.error(`Forge: ${error.message}`);
+  process.exitCode = 1;
+} finally {
+  if (staging) fs.rmSync(staging, { recursive: true, force: true });
 }
-walk(target);
-
-// Regenerar páginas con el generador del propio template copiado.
-try {
-  execFileSync(process.execPath, ['scripts/generate.mjs'], { cwd: target, stdio: 'inherit' });
-} catch (e) {
-  console.error('No se pudo regenerar:', e.message);
-}
-
-console.log(`Plataforma creada en ${target}`);
-console.log(`Marca: ${brand} · Curso: ${course}`);
