@@ -47,7 +47,7 @@ try {
   console.log(`Plataforma creada en ${resolvedTarget}`);
 } catch (error) {
   console.error(`Forge: ${error.message}`);
-  process.exitCode = 1;
+  process.exitCode = !destination || destination.startsWith('--') ? 2 : 1;
 } finally {
   if (staging) fs.rmSync(staging, { recursive: true, force: true });
 }
