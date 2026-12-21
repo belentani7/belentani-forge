@@ -5,8 +5,8 @@
   "private": true,
   "scripts": {
     "start": "python -m http.server 8000",
-    "build": "echo \"Sitio estático — no requiere build\"",
-    "check": "echo \"OK\""
+    "build": "npm run check",
+    "check": "node --check platforma/audit.mjs && node --check platforma/new-platform.mjs && node --check platforma/simulador/assets/js/sim.js && node --check platforma/simulador/assets/js/templates.js && node --check platforma/win7-recreation/expansion.js && node platforma/audit.mjs platforma"
   },
   "license": "MIT"
 }

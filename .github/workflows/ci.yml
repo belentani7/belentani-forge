@@ -10,26 +10,52 @@ permissions:
   contents: read
 
 jobs:
-  test:
+  static-validation:
     runs-on: ubuntu-latest
     timeout-minutes: 10
-    strategy:
-      matrix:
-        python-version: ['3.11', '3.12']
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v5
+      - uses: actions/setup-node@a0853c24544627f65ddf259abe73b1d18a591444
         with:
-          python-version: ${{ matrix.python-version }}
-      - name: Install dependencies
+          node-version: '22'
+      - name: Validate all tracked JavaScript syntax
         run: |
-          python -m pip install --upgrade pip
-          if [ -f requirements.txt ]; then pip install -r requirements.txt; fi
-      - name: Run tests
+          set -euo pipefail
+          git ls-files -z '*.js' '*.mjs' '*.cjs' | xargs -0 -r -n 1 node --check
+      - name: Parse tracked JSON and validate required static entry points
         run: |
-          python -m pytest tests/ -v --tb=short || true
-      - name: Check syntax
+          python3 - <<'PY'
+          import json, pathlib, subprocess
+          paths = subprocess.check_output(['git', 'ls-files', '-z']).decode().split('\0')
+          for path in paths:
+              if path.endswith('.json'):
+                  json.loads(pathlib.Path(path).read_text(encoding='utf-8'))
+          for name in ['index.html', 'platforma/simulador/index.html', 'platforma/win7-recreation/index.html']:
+              html = pathlib.Path(name).read_text(encoding='utf-8')
+              assert '<html' in html.lower() and '<title' in html.lower(), name
+          PY
+      - name: Validate static deliverable and report audit metrics
+        run: npm run build
+      - name: Check CLI rejects missing destination
         run: |
-          python -m py_compile $(find . -name "*.py" -not -path "./.git/*" -not -path "./__pycache__/*")
+          set +e
+          node platforma/new-platform.mjs
+          status=$?
+          set -e
+          test "$status" -eq 2
+      - name: Check Python syntax if Python sources are introduced
+        run: |
+          set -euo pipefail
+          git ls-files -z '*.py' | xargs -0 -r python3 -m py_compile
+      - name: Run Python tests if present
+        run: |
+          set -euo pipefail
+          if git ls-files 'tests/*.py' 'tests/**/*.py' | grep -q .; then
+            python3 -m pip install pytest
+            if [ -f requirements.txt ]; then python3 -m pip install -r requirements.txt; fi
+            python3 -m pytest tests/ -v --tb=short
+          else
+            echo "N/A: no tracked Python tests in this static JavaScript repository"
+          fi
